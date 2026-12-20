@@ -9,6 +9,11 @@ html {
   }
 }
 
+/* Transisi untuk ganti tema - hanya elemen tertentu */
+body, .navbar, .project, .blog__post, .about__stat, .terminal {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
 body {
   min-height: 100vh;
   padding-bottom: 3rem;
@@ -17,6 +22,164 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Tambahkan transisi halus untuk tema */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body[data-theme="light"] {
+  --color-bg: #ffffff;
+  --color-surface: #f3f4f6;
+  --color-surface-muted: rgba(255, 255, 255, 0.8);
+  --color-surface-hover: #e5e7eb;
+  --color-border: #d1d5db;
+  --color-border-hover: #9ca3af;
+
+  --color-text: #1f2937;
+  --color-text-strong: #111827;
+  --color-text-muted: #6b7280;
+  --color-text-dim: #9ca3af;
+  --color-accent: #6366f1;
+
+  --terminal-line: #2563eb;
+  position: relative;
+  overflow-x: clip;
+}
+
+/* ============================================================
+   Animasi transisi tema (View Transitions API: efek lingkaran)
+   ============================================================ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* ============================================================
+   Animasi ambient khusus saat mode terang (light mode)
+   ============================================================ */
+body[data-theme="light"]::before,
+body[data-theme="light"]::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(72px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+body[data-theme="light"]::before {
+  top: -10rem;
+  left: -8rem;
+  width: 34rem;
+  height: 34rem;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(147, 197, 253, 0.2) 55%, transparent 75%);
+  animation: light-orb-drift-a 16s ease-in-out infinite alternate;
+}
+
+body[data-theme="light"]::after {
+  right: -10rem;
+  bottom: -8rem;
+  width: 36rem;
+  height: 36rem;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.25) 0%, rgba(244, 114, 182, 0.14) 50%, transparent 75%);
+  animation: light-orb-drift-b 20s ease-in-out infinite alternate;
+}
+
+@keyframes light-orb-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12vw, 8vh, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(4vw, 18vh, 0) scale(0.95);
+  }
+}
+
+@keyframes light-orb-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14vw, -10vh, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-6vw, -22vh, 0) scale(0.92);
+  }
+}
+
+/* Efek shimmer halus pada teks aksen di mode terang */
+body[data-theme="light"] .hero__highlight,
+body[data-theme="light"] .about__highlight {
+  background: linear-gradient(120deg, #4f46e5 0%, #0ea5e9 40%, #f59e0b 65%, #4f46e5 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: light-shimmer 6s linear infinite;
+}
+
+@keyframes light-shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+/* Efek elevasi & bayangan lembut saat hover di mode terang */
+body[data-theme="light"] .service,
+body[data-theme="light"] .about__stat,
+body[data-theme="light"] .blog__post {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 280ms ease,
+              border-color 200ms ease,
+              background-color 300ms ease;
+}
+
+body[data-theme="light"] .service:hover,
+body[data-theme="light"] .about__stat:hover,
+body[data-theme="light"] .blog__post:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -12px rgba(99, 102, 241, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+}
+
+body[data-theme="light"] .project__thumb {
+  border-color: #e5e7eb;
+  background-color: #f3f4f6;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 300ms ease,
+              border-color 200ms ease;
+}
+
+body[data-theme="light"] .project__thumb:hover {
+  transform: translateY(-4px);
+  border-color: #c7d2fe;
+  box-shadow: 0 18px 36px -14px rgba(99, 102, 241, 0.24), 0 6px 14px -6px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="light"]::before,
+  body[data-theme="light"]::after,
+  body[data-theme="light"] .hero__highlight,
+  body[data-theme="light"] .about__highlight {
+    animation: none;
+  }
+
+  body[data-theme="light"] .service:hover,
+  body[data-theme="light"] .about__stat:hover,
+  body[data-theme="light"] .blog__post:hover,
+  body[data-theme="light"] .project__thumb:hover {
+    transform: none;
+  }
 }
 
 ::selection {

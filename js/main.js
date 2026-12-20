@@ -65,11 +65,63 @@ if (themeToggle) {
   
   updateIcons(currentTheme);
   
-  themeToggle.addEventListener('click', () => {
-    const newTheme = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.body.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    updateIcons(newTheme);
+  themeToggle.addEventListener('click', (event) => {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const applyTheme = () => {
+      document.body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateIcons(newTheme);
+    };
+
+    // Rotate button 180deg saat toggle + efek burst saat masuk mode terang
+    themeToggle.style.transform = 'rotate(180deg)';
+    setTimeout(() => {
+      themeToggle.style.transform = '';
+    }, 500);
+
+    if (newTheme === 'light' && !prefersReducedMotion) {
+      themeToggle.classList.remove('theme-toggle--burst');
+      void themeToggle.offsetWidth;
+      themeToggle.classList.add('theme-toggle--burst');
+      setTimeout(() => themeToggle.classList.remove('theme-toggle--burst'), 600);
+    }
+
+    // Animasi transisi tema melingkar (View Transitions API)
+    if (!document.startViewTransition || prefersReducedMotion) {
+      applyTheme();
+      return;
+    }
+
+    const rect = themeToggle.getBoundingClientRect();
+    const x = event.clientX || rect.left + rect.width / 2;
+    const y = event.clientY || rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(() => {
+      applyTheme();
+    });
+
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`
+          ]
+        },
+        {
+          duration: 550,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      );
+    }).catch(() => {});
   });
 }
 
@@ -130,7 +182,7 @@ if (terminalContent && !window.matchMedia('(prefers-reduced-motion: reduce)').ma
     '> "I wonder if I can build this?" -> "let\'s try."',
     'aditya@horizon:~$ echo $DREAM',
     '> Learning to build web, games, and design.',
-    'aditya@horizon:~$ ssh tamaa@github --repo aditya175-cyber',
+    'aditya@horizon:~$ ssh tamaa@github --repo adtyaprtma',
     '> Connection established. _'
   ];
 
@@ -224,6 +276,35 @@ if (player) {
   player.querySelector('[data-prev]').addEventListener('click', () => { load(i - 1); play(); });
   player.querySelector('[data-next]').addEventListener('click', () => { load(i + 1); play(); });
   tracks.forEach((t, k) => t.addEventListener('click', () => (k === i ? playBtn.click() : (load(k), play()))));
-
-  load(0);
 }
+
+// Tambahkan di akhir file js/main.js
+// Animasi Hero dengan GSAP
+window.addEventListener('load', () => {
+  if (window.gsap) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero animation
+    gsap.from(".hero-item", {
+      y: 40,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.15,
+      ease: "power3.out"
+    });
+
+    // Reveal animation for sections
+    gsap.utils.toArray(".section").forEach((section) => {
+      gsap.from(section, {
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+        },
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out"
+      });
+    });
+  }
+});

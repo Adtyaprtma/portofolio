@@ -24,6 +24,84 @@
   font-size: 0.9375rem;
   line-height: 1.375rem;
   font-weight: 500;
+  transition: box-shadow 260ms ease, border-color 260ms ease;
+}
+
+/* Efek shadow rainbow ala Google saat navbar & tombol tema di-hover (tanpa ubah ukuran) */
+.navbar__list:hover,
+.navbar__list:focus-within {
+  border-color: transparent;
+  background-image:
+    linear-gradient(var(--color-surface), var(--color-surface)),
+    linear-gradient(90deg, #4285f4, #9b72cb, #ea4335, #fbbc05, #34a853, #4285f4);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 100% 100%, 300% 100%;
+  animation: google-rainbow-border 2.8s linear infinite, google-rainbow-shadow 3.2s linear infinite;
+}
+
+@keyframes google-rainbow-border {
+  0%   { background-position: 0 0, 0% 50%; }
+  100% { background-position: 0 0, 300% 50%; }
+}
+
+@keyframes google-rainbow-shadow {
+  0% {
+    box-shadow:
+      -10px 2px 26px -4px rgba(66, 133, 244, 0.72),
+      0 -8px 26px -4px rgba(155, 114, 203, 0.62),
+      10px 0 26px -4px rgba(234, 67, 53, 0.66),
+      2px 10px 28px -4px rgba(251, 188, 5, 0.6),
+      -4px 12px 34px -8px rgba(52, 168, 83, 0.56);
+  }
+  25% {
+    box-shadow:
+      -10px -4px 26px -4px rgba(155, 114, 203, 0.68),
+      4px -8px 26px -4px rgba(234, 67, 53, 0.66),
+      10px 4px 28px -4px rgba(251, 188, 5, 0.62),
+      -2px 10px 28px -4px rgba(52, 168, 83, 0.6),
+      -6px 12px 34px -8px rgba(66, 133, 244, 0.62);
+  }
+  50% {
+    box-shadow:
+      -10px 4px 26px -4px rgba(234, 67, 53, 0.66),
+      0 -8px 26px -4px rgba(251, 188, 5, 0.62),
+      10px -2px 26px -4px rgba(52, 168, 83, 0.62),
+      4px 10px 28px -4px rgba(66, 133, 244, 0.72),
+      -4px 12px 34px -8px rgba(155, 114, 203, 0.62);
+  }
+  75% {
+    box-shadow:
+      -10px 0 26px -4px rgba(251, 188, 5, 0.62),
+      -4px -8px 26px -4px rgba(52, 168, 83, 0.62),
+      10px 2px 26px -4px rgba(66, 133, 244, 0.72),
+      0 10px 28px -4px rgba(155, 114, 203, 0.66),
+      6px 12px 34px -8px rgba(234, 67, 53, 0.6);
+  }
+  100% {
+    box-shadow:
+      -10px 2px 26px -4px rgba(66, 133, 244, 0.72),
+      0 -8px 26px -4px rgba(155, 114, 203, 0.62),
+      10px 0 26px -4px rgba(234, 67, 53, 0.66),
+      2px 10px 28px -4px rgba(251, 188, 5, 0.6),
+      -4px 12px 34px -8px rgba(52, 168, 83, 0.56);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__list:hover,
+  .navbar__list:focus-within,
+  .theme-toggle:hover,
+  .theme-toggle:focus-visible,
+  body[data-theme="light"] .theme-toggle:hover,
+  body[data-theme="light"] .theme-toggle:focus-visible {
+    animation: none;
+    box-shadow:
+      -8px 0 22px -4px rgba(66, 133, 244, 0.6),
+      8px 0 22px -4px rgba(234, 67, 53, 0.55),
+      0 8px 24px -4px rgba(251, 188, 5, 0.5),
+      0 -6px 22px -4px rgba(52, 168, 83, 0.5);
+  }
 }
 
 .navbar__link {
@@ -52,6 +130,7 @@
 }
 
 .theme-toggle {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -63,13 +142,76 @@
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   color: var(--color-text-muted);
-  transition: var(--transition-color);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), color 150ms ease, border-color 150ms ease, box-shadow 300ms ease, background-color 300ms ease;
   cursor: pointer;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.theme-toggle:focus-visible,
+body[data-theme="light"] .theme-toggle:hover,
+body[data-theme="light"] .theme-toggle:focus-visible {
   color: var(--color-text-strong);
-  border-color: var(--color-border-hover);
+  border-color: transparent;
+  background-image:
+    linear-gradient(var(--color-surface), var(--color-surface)),
+    linear-gradient(90deg, #4285f4, #9b72cb, #ea4335, #fbbc05, #34a853, #4285f4);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 100% 100%, 300% 100%;
+  animation: google-rainbow-border 2.8s linear infinite, google-rainbow-shadow 3.2s linear infinite;
+}
+
+body[data-theme="light"] .theme-toggle:hover,
+body[data-theme="light"] .theme-toggle:focus-visible {
+  color: #f59e0b;
+  background-image:
+    linear-gradient(rgba(255, 251, 235, 0.95), rgba(255, 251, 235, 0.95)),
+    linear-gradient(90deg, #4285f4, #9b72cb, #ea4335, #fbbc05, #34a853, #4285f4);
+}
+
+/* Gaya & animasi ikon matahari saat mode terang */
+body[data-theme="light"] .theme-toggle {
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.35);
+  background-color: rgba(255, 251, 235, 0.9);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.25);
+}
+
+body[data-theme="light"] .theme-toggle [data-sun-icon] {
+  animation: sun-spin 12s linear infinite;
+}
+
+.theme-toggle--burst::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 158, 11, 0.7);
+  pointer-events: none;
+  animation: theme-burst 550ms ease-out forwards;
+}
+
+@keyframes sun-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes theme-burst {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="light"] .theme-toggle [data-sun-icon],
+  .theme-toggle--burst::after {
+    animation: none;
+  }
 }
 
 /* Layar sempit: navbar dirapatkan supaya muat tanpa buang-buang ruang */
