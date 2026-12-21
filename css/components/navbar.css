@@ -27,22 +27,27 @@
   transition: box-shadow 260ms ease, border-color 260ms ease;
 }
 
+/* Animasi sudut rotasi conic-gradient untuk efek shadow rainbow ala Google */
+@property --rainbow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes google-rainbow-spin {
+  to { --rainbow-angle: 360deg; }
+}
+
 /* Efek shadow rainbow ala Google saat navbar & tombol tema di-hover (tanpa ubah ukuran) */
 .navbar__list:hover,
 .navbar__list:focus-within {
   border-color: transparent;
   background-image:
     linear-gradient(var(--color-surface), var(--color-surface)),
-    linear-gradient(90deg, #4285f4, #9b72cb, #ea4335, #fbbc05, #34a853, #4285f4);
+    conic-gradient(from var(--rainbow-angle), #4285f4, #9b72cb, #d96570, #ea4335, #fbbc05, #34a853, #4285f4);
   background-origin: border-box;
   background-clip: padding-box, border-box;
-  background-size: 100% 100%, 300% 100%;
-  animation: google-rainbow-border 2.8s linear infinite, google-rainbow-shadow 3.2s linear infinite;
-}
-
-@keyframes google-rainbow-border {
-  0%   { background-position: 0 0, 0% 50%; }
-  100% { background-position: 0 0, 300% 50%; }
+  animation: google-rainbow-spin 2.4s linear infinite, google-rainbow-shadow 2.4s linear infinite;
 }
 
 @keyframes google-rainbow-shadow {
@@ -154,11 +159,10 @@ body[data-theme="light"] .theme-toggle:focus-visible {
   border-color: transparent;
   background-image:
     linear-gradient(var(--color-surface), var(--color-surface)),
-    linear-gradient(90deg, #4285f4, #9b72cb, #ea4335, #fbbc05, #34a853, #4285f4);
+    conic-gradient(from var(--rainbow-angle), #4285f4, #9b72cb, #d96570, #ea4335, #fbbc05, #34a853, #4285f4);
   background-origin: border-box;
   background-clip: padding-box, border-box;
-  background-size: 100% 100%, 300% 100%;
-  animation: google-rainbow-border 2.8s linear infinite, google-rainbow-shadow 3.2s linear infinite;
+  animation: google-rainbow-spin 2.4s linear infinite, google-rainbow-shadow 2.4s linear infinite;
 }
 
 body[data-theme="light"] .theme-toggle:hover,
@@ -166,7 +170,7 @@ body[data-theme="light"] .theme-toggle:focus-visible {
   color: #f59e0b;
   background-image:
     linear-gradient(rgba(255, 251, 235, 0.95), rgba(255, 251, 235, 0.95)),
-    linear-gradient(90deg, #4285f4, #9b72cb, #ea4335, #fbbc05, #34a853, #4285f4);
+    conic-gradient(from var(--rainbow-angle), #4285f4, #9b72cb, #d96570, #ea4335, #fbbc05, #34a853, #4285f4);
 }
 
 /* Gaya & animasi ikon matahari saat mode terang */

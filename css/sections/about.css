@@ -72,16 +72,12 @@
   border-radius: 50%;
 }
 
-/* Efek shadow rainbow ala Google saat avatar di-hover (tanpa ubah ukuran) */
+/* Efek border & shadow rainbow ala Google berputar saat avatar di-hover (tanpa ubah ukuran) */
 .about__avatar:hover {
   border-color: transparent;
-  background-image:
-    linear-gradient(var(--color-surface), var(--color-surface)),
-    linear-gradient(90deg, #4285f4, #9b72cb, #ea4335, #fbbc05, #34a853, #4285f4);
+  background-image: conic-gradient(from var(--rainbow-angle), #4285f4, #9b72cb, #d96570, #ea4335, #fbbc05, #34a853, #4285f4);
   background-origin: border-box;
-  background-clip: padding-box, border-box;
-  background-size: 100% 100%, 300% 100%;
-  animation: google-rainbow-border 2.8s linear infinite, google-rainbow-shadow 3.2s linear infinite;
+  animation: google-rainbow-spin 2.4s linear infinite, google-rainbow-shadow 2.4s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

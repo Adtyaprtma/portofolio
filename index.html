@@ -464,6 +464,74 @@
       </a>
     </section>
 
+    <!-- Certificates -->
+    <section class="section" id="certificates">
+      <p class="section__eyebrow">Achievements</p>
+      <h2 class="section__title">Certificates</h2>
+
+      <div class="certificates">
+        <article class="certificate">
+          <button class="certificate__thumb" type="button" data-cert-open
+            data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Front-End &amp; Back-End Development - DEX - Universitas Horizon Indonesia (1)_page-0001.jpg"
+            data-cert-title="Front-End &amp; Back-End Development"
+            data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
+            data-cert-date="30 November 2026"
+            data-cert-id="21213347840-8/DTA/BLSDM.Komdigi/2026"
+            aria-label="Preview Front-End &amp; Back-End Development certificate">
+            <img src="assets/certificate/Sertifikat_ADITYA PRATAMA_Front-End &amp; Back-End Development - DEX - Universitas Horizon Indonesia (1)_page-0001.jpg" alt="Sertifikat Front-End &amp; Back-End Development" loading="lazy">
+          </button>
+          <div class="certificate__meta">
+            <span class="certificate__badge">Training · 289 JP</span>
+            <h3 class="certificate__name">Front-End &amp; Back-End Development</h3>
+            <p class="certificate__issuer">KOMDIGI · Digital Talent Academy · Horizon University</p>
+            <div class="certificate__footer">
+              <span class="certificate__id">30 Nov 2026</span>
+              <button class="certificate__view-btn" type="button" data-cert-open
+                data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Front-End &amp; Back-End Development - DEX - Universitas Horizon Indonesia (1)_page-0001.jpg"
+                data-cert-title="Front-End &amp; Back-End Development"
+                data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
+                data-cert-date="30 November 2026"
+                data-cert-id="21213347840-8/DTA/BLSDM.Komdigi/2026">
+                Preview <svg class="icon icon--xs"><use href="#icon-arrow-up-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="certificate">
+          <button class="certificate__thumb" type="button" data-cert-open
+            data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Programming Fundamental - DEX - Universitas Horizon Indonesia_page-0001.jpg"
+            data-cert-title="Programming Fundamental"
+            data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
+            data-cert-date="30 October 2026"
+            data-cert-id="21213345840-7/DTA/BLSDM.Komdigi/2026"
+            aria-label="Preview Programming Fundamental certificate">
+            <img src="assets/certificate/Sertifikat_ADITYA PRATAMA_Programming Fundamental - DEX - Universitas Horizon Indonesia_page-0001.jpg" alt="Sertifikat Programming Fundamental" loading="lazy">
+          </button>
+          <div class="certificate__meta">
+            <span class="certificate__badge">Training · 102 JP</span>
+            <h3 class="certificate__name">Programming Fundamental</h3>
+            <p class="certificate__issuer">KOMDIGI · Digital Talent Academy · Horizon University</p>
+            <div class="certificate__footer">
+              <span class="certificate__id">30 Oct 2026</span>
+              <button class="certificate__view-btn" type="button" data-cert-open
+                data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Programming Fundamental - DEX - Universitas Horizon Indonesia_page-0001.jpg"
+                data-cert-title="Programming Fundamental"
+                data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
+                data-cert-date="30 October 2026"
+                data-cert-id="21213345840-7/DTA/BLSDM.Komdigi/2026">
+                Preview <svg class="icon icon--xs"><use href="#icon-arrow-up-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <a class="pill-link" href="certificates.html">
+        View all certificates →
+      </a>
+    </section>
+
     <!-- Blog -->
     <section class="section" id="blog">
       <div class="blog">
@@ -642,6 +710,19 @@
     </footer>
 
   </main>
+
+  <dialog class="cert-modal" id="cert-modal" aria-labelledby="cert-modal-title">
+    <div class="cert-modal__head">
+      <div>
+        <h2 class="cert-modal__title" id="cert-modal-title">Certificate</h2>
+        <p class="cert-modal__sub" id="cert-modal-sub"></p>
+      </div>
+      <button class="cert-modal__close" type="button" data-cert-close aria-label="Close preview">&times;</button>
+    </div>
+    <div class="cert-modal__body">
+      <img class="cert-modal__img" id="cert-modal-img" src="" alt="">
+    </div>
+  </dialog>
 
   <script src="js/main.js"></script>
 </body>

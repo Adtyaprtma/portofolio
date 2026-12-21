@@ -278,6 +278,36 @@ if (player) {
   tracks.forEach((t, k) => t.addEventListener('click', () => (k === i ? playBtn.click() : (load(k), play()))));
 }
 
+// Modal preview sertifikat (index.html & certificates.html)
+const certModal = document.getElementById('cert-modal');
+if (certModal) {
+  const modalImg = document.getElementById('cert-modal-img');
+  const modalTitle = document.getElementById('cert-modal-title');
+  const modalSub = document.getElementById('cert-modal-sub');
+  const closeBtn = certModal.querySelector('[data-cert-close]');
+
+  document.querySelectorAll('[data-cert-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const { certSrc, certTitle, certIssuer, certDate, certId } = btn.dataset;
+      modalImg.src = certSrc;
+      modalImg.alt = certTitle || 'Certificate preview';
+      modalTitle.textContent = certTitle || 'Certificate';
+      const meta = [certIssuer, certDate, certId ? `No: ${certId}` : ''].filter(Boolean);
+      modalSub.textContent = meta.join(' · ');
+      if (typeof certModal.showModal === 'function') {
+        certModal.showModal();
+      } else {
+        window.open(certSrc, '_blank', 'noreferrer');
+      }
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => certModal.close());
+  certModal.addEventListener('click', (e) => {
+    if (e.target === certModal) certModal.close();
+  });
+}
+
 // Tambahkan di akhir file js/main.js
 // Animasi Hero dengan GSAP
 window.addEventListener('load', () => {
