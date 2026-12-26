@@ -1,208 +1,244 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Certificates — Aditya Pratama</title>
+  <title>Certificates | Aditya Pratama</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/main.css">
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            ink: '#0c0d0e',
+            panel: '#141518',
+            line: '#23252a',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/custom.css">
 </head>
-<body>
+<body data-theme="dark" class="min-h-screen bg-slate-50 text-slate-800 dark:bg-ink dark:text-slate-200 font-sans antialiased overflow-x-clip transition-colors duration-300">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="three-bg" aria-hidden="true"></canvas>
 
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" x2="17" y1="17" y2="7"/><polyline points="7 7 17 7 17 17"/></g></symbol>
     <symbol id="icon-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></g></symbol>
     <symbol id="icon-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></symbol>
   </svg>
 
-  <header class="navbar">
-    <nav class="navbar__list" aria-label="Main navigation">
-      <a class="navbar__link" href="index.html">← Back to Home</a>
-      <a class="navbar__link" href="projects.html">Projects</a>
+  <header class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 w-[calc(100%-1.5rem)] max-w-fit">
+    <nav aria-label="Main navigation" class="rainbow-hover flex items-center gap-5 sm:gap-7 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full border border-slate-200 dark:border-line bg-white/90 dark:bg-panel/90 backdrop-blur-md shadow-lg shadow-slate-900/5 dark:shadow-black/40 text-xs sm:text-sm font-medium">
+      <a href="index.html" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap transition-colors">← Home</a>
+      <a href="projects.html" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap transition-colors">Projects</a>
+      <a href="certificates.html" class="text-slate-900 dark:text-white whitespace-nowrap">Certificates</a>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
-      <svg class="icon icon--sm" data-sun-icon style="display:none"><use href="#icon-sun"/></svg>
-      <svg class="icon icon--sm" data-moon-icon><use href="#icon-moon"/></svg>
+    <button type="button" data-theme-toggle aria-label="Toggle theme" class="rainbow-hover relative flex items-center justify-center w-11 h-11 shrink-0 rounded-full border border-slate-200 dark:border-line bg-white/90 dark:bg-panel/90 text-amber-500 dark:text-slate-300 shadow-lg transition-transform duration-500">
+      <svg class="w-4 h-4" data-sun-icon aria-hidden="true" style="display:none"><use href="#icon-sun"/></svg>
+      <svg class="w-4 h-4" data-moon-icon aria-hidden="true"><use href="#icon-moon"/></svg>
     </button>
   </header>
 
-  <main class="container">
-    <section class="section">
-      <div style="margin-bottom: 3rem;">
-        <p class="section__eyebrow">Achievements &amp; Credentials</p>
-        <h1 class="section__title" style="font-size: 3rem; margin-bottom: 0.5rem;">All Certificates</h1>
-        <p style="color: var(--color-text-muted); font-size: 1rem;">6 certificates from trainings, events, and competitions</p>
+  <main class="relative z-10 max-w-[920px] mx-auto px-5 sm:px-8 pt-28 sm:pt-36 pb-16">
+    <section>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Achievements &amp; Credentials</p>
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">All Certificates</h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">6 certificates from trainings, events, and competitions</p>
+        </div>
+        <button type="button" data-three-toggle aria-pressed="false" class="inline-flex items-center gap-2 h-10 px-3.5 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition-colors">
+          <span class="w-2 h-2 rounded-full bg-indigo-500 dark:bg-violet-400" aria-hidden="true"></span>
+          <span data-three-label>3D Active</span>
+        </button>
       </div>
 
-      <div class="certificates">
-        <article class="certificate">
-          <button class="certificate__thumb" type="button" data-cert-open
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="reveal flex flex-col rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel overflow-hidden">
+          <button type="button" data-cert-open
             data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Front-End &amp; Back-End Development - DEX - Universitas Horizon Indonesia (1)_page-0001.jpg"
             data-cert-title="Front-End &amp; Back-End Development"
             data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
             data-cert-date="30 November 2026"
             data-cert-id="21213347840-8/DTA/BLSDM.Komdigi/2026"
-            aria-label="Preview Front-End &amp; Back-End Development certificate">
-            <img src="assets/certificate/Sertifikat_ADITYA PRATAMA_Front-End &amp; Back-End Development - DEX - Universitas Horizon Indonesia (1)_page-0001.jpg" alt="Sertifikat Front-End &amp; Back-End Development" loading="lazy">
+            aria-label="Preview Front-End and Back-End Development certificate"
+            class="aspect-[4/3] w-full overflow-hidden border-b border-slate-200 dark:border-line bg-slate-100">
+            <img src="assets/certificate/Sertifikat_ADITYA PRATAMA_Front-End &amp; Back-End Development - DEX - Universitas Horizon Indonesia (1)_page-0001.jpg" alt="Certificate Front-End and Back-End Development" width="800" height="600" fetchpriority="high" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300">
           </button>
-          <div class="certificate__meta">
-            <span class="certificate__badge">Training · 289 JP</span>
-            <h2 class="certificate__name">Front-End &amp; Back-End Development</h2>
-            <p class="certificate__issuer">KOMDIGI · Digital Talent Academy · Horizon University</p>
-            <div class="certificate__footer">
-              <span class="certificate__id">30 Nov 2026</span>
-              <button class="certificate__view-btn" type="button" data-cert-open
+          <div class="p-4 flex flex-col gap-1.5 flex-1">
+            <span class="self-start text-[11px] font-semibold text-indigo-600 dark:text-violet-400">Training · 289 JP</span>
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Front-End &amp; Back-End Development</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">KOMDIGI · Digital Talent Academy · Horizon University</p>
+            <div class="mt-auto pt-3 flex items-center justify-between border-t border-slate-200 dark:border-line text-xs text-slate-500 dark:text-slate-400">
+              <span>30 Nov 2026</span>
+              <button type="button" data-cert-open
                 data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Front-End &amp; Back-End Development - DEX - Universitas Horizon Indonesia (1)_page-0001.jpg"
                 data-cert-title="Front-End &amp; Back-End Development"
                 data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
                 data-cert-date="30 November 2026"
-                data-cert-id="21213347840-8/DTA/BLSDM.Komdigi/2026">
-                Preview <svg class="icon icon--xs"><use href="#icon-arrow-up-right"/></svg>
-              </button>
+                data-cert-id="21213347840-8/DTA/BLSDM.Komdigi/2026"
+                class="font-medium text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-violet-400 transition-colors">Preview</button>
             </div>
           </div>
         </article>
 
-        <article class="certificate">
-          <button class="certificate__thumb" type="button" data-cert-open
+        <article class="flex flex-col rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel overflow-hidden">
+          <button type="button" data-cert-open
             data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Programming Fundamental - DEX - Universitas Horizon Indonesia_page-0001.jpg"
             data-cert-title="Programming Fundamental"
             data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
             data-cert-date="30 October 2026"
             data-cert-id="21213345840-7/DTA/BLSDM.Komdigi/2026"
-            aria-label="Preview Programming Fundamental certificate">
-            <img src="assets/certificate/Sertifikat_ADITYA PRATAMA_Programming Fundamental - DEX - Universitas Horizon Indonesia_page-0001.jpg" alt="Sertifikat Programming Fundamental" loading="lazy">
+            aria-label="Preview Programming Fundamental certificate"
+            class="aspect-[4/3] w-full overflow-hidden border-b border-slate-200 dark:border-line bg-slate-100">
+            <img src="assets/certificate/Sertifikat_ADITYA PRATAMA_Programming Fundamental - DEX - Universitas Horizon Indonesia_page-0001.jpg" alt="Certificate Programming Fundamental" width="800" height="600" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300">
           </button>
-          <div class="certificate__meta">
-            <span class="certificate__badge">Training · 102 JP</span>
-            <h2 class="certificate__name">Programming Fundamental</h2>
-            <p class="certificate__issuer">KOMDIGI · Digital Talent Academy · Horizon University</p>
-            <div class="certificate__footer">
-              <span class="certificate__id">30 Oct 2026</span>
-              <button class="certificate__view-btn" type="button" data-cert-open
+          <div class="p-4 flex flex-col gap-1.5 flex-1">
+            <span class="self-start text-[11px] font-semibold text-indigo-600 dark:text-violet-400">Training · 102 JP</span>
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Programming Fundamental</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">KOMDIGI · Digital Talent Academy · Horizon University</p>
+            <div class="mt-auto pt-3 flex items-center justify-between border-t border-slate-200 dark:border-line text-xs text-slate-500 dark:text-slate-400">
+              <span>30 Oct 2026</span>
+              <button type="button" data-cert-open
                 data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Programming Fundamental - DEX - Universitas Horizon Indonesia_page-0001.jpg"
                 data-cert-title="Programming Fundamental"
                 data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
                 data-cert-date="30 October 2026"
-                data-cert-id="21213345840-7/DTA/BLSDM.Komdigi/2026">
-                Preview <svg class="icon icon--xs"><use href="#icon-arrow-up-right"/></svg>
-              </button>
+                data-cert-id="21213345840-7/DTA/BLSDM.Komdigi/2026"
+                class="font-medium text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-violet-400 transition-colors">Preview</button>
             </div>
           </div>
         </article>
 
-        <article class="certificate">
-          <button class="certificate__thumb" type="button" data-cert-open
+        <article class="flex flex-col rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel overflow-hidden">
+          <button type="button" data-cert-open
             data-cert-src="assets/certificate/certificate-388_technospark2-2026.jpg"
-            data-cert-title="Presenter — 2nd TECHNOSPARK 2026 (FICT)"
+            data-cert-title="Presenter: 2nd TECHNOSPARK 2026 (FICT)"
             data-cert-issuer="Horizon University Indonesia"
             data-cert-date="14 December 2026"
             data-cert-id="388/P-N/XII/14/2026"
-            aria-label="Preview Presenter 2nd TECHNOSPARK 2026 certificate">
-            <img src="assets/certificate/certificate-388_technospark2-2026.jpg" alt="Sertifikat Presenter 2nd TECHNOSPARK 2026" loading="lazy">
+            aria-label="Preview Presenter 2nd TECHNOSPARK 2026 certificate"
+            class="aspect-[4/3] w-full overflow-hidden border-b border-slate-200 dark:border-line bg-slate-100">
+            <img src="assets/certificate/certificate-388_technospark2-2026.jpg" alt="Certificate Presenter 2nd TECHNOSPARK 2026" width="800" height="600" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300">
           </button>
-          <div class="certificate__meta">
-            <span class="certificate__badge">Presenter</span>
-            <h2 class="certificate__name">Presenter — 2nd TECHNOSPARK 2026 (FICT)</h2>
-            <p class="certificate__issuer">Horizon University Indonesia</p>
-            <div class="certificate__footer">
-              <span class="certificate__id">14 Dec 2026 · 388/P-N/XII/14/2026</span>
-              <button class="certificate__view-btn" type="button" data-cert-open
+          <div class="p-4 flex flex-col gap-1.5 flex-1">
+            <span class="self-start text-[11px] font-semibold text-indigo-600 dark:text-violet-400">Presenter</span>
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Presenter: 2nd TECHNOSPARK 2026 (FICT)</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Horizon University Indonesia</p>
+            <div class="mt-auto pt-3 flex items-center justify-between border-t border-slate-200 dark:border-line text-xs text-slate-500 dark:text-slate-400">
+              <span>14 Dec 2026</span>
+              <button type="button" data-cert-open
                 data-cert-src="assets/certificate/certificate-388_technospark2-2026.jpg"
-                data-cert-title="Presenter — 2nd TECHNOSPARK 2026 (FICT)"
+                data-cert-title="Presenter: 2nd TECHNOSPARK 2026 (FICT)"
                 data-cert-issuer="Horizon University Indonesia"
                 data-cert-date="14 December 2026"
-                data-cert-id="388/P-N/XII/14/2026">
-                Preview <svg class="icon icon--xs"><use href="#icon-arrow-up-right"/></svg>
-              </button>
+                data-cert-id="388/P-N/XII/14/2026"
+                class="font-medium text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-violet-400 transition-colors">Preview</button>
             </div>
           </div>
         </article>
 
-        <article class="certificate">
-          <button class="certificate__thumb" type="button" data-cert-open
+        <article class="flex flex-col rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel overflow-hidden">
+          <button type="button" data-cert-open
             data-cert-src="assets/certificate/certificate-255_technospark-2026.jpg"
-            data-cert-title="Participant — 2nd TECHNOSPARK 2026 (FICT)"
+            data-cert-title="Participant: 2nd TECHNOSPARK 2026 (FICT)"
             data-cert-issuer="Horizon University Indonesia"
             data-cert-date="14 December 2026"
             data-cert-id="255/P-N/XII/14/2026"
-            aria-label="Preview Participant 2nd TECHNOSPARK 2026 certificate">
-            <img src="assets/certificate/certificate-255_technospark-2026.jpg" alt="Sertifikat Participant 2nd TECHNOSPARK 2026" loading="lazy">
+            aria-label="Preview Participant 2nd TECHNOSPARK 2026 certificate"
+            class="aspect-[4/3] w-full overflow-hidden border-b border-slate-200 dark:border-line bg-slate-100">
+            <img src="assets/certificate/certificate-255_technospark-2026.jpg" alt="Certificate Participant 2nd TECHNOSPARK 2026" width="800" height="600" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300">
           </button>
-          <div class="certificate__meta">
-            <span class="certificate__badge">Participant</span>
-            <h2 class="certificate__name">Participant — 2nd TECHNOSPARK 2026 (FICT)</h2>
-            <p class="certificate__issuer">Horizon University Indonesia</p>
-            <div class="certificate__footer">
-              <span class="certificate__id">14 Dec 2026 · 255/P-N/XII/14/2026</span>
-              <button class="certificate__view-btn" type="button" data-cert-open
+          <div class="p-4 flex flex-col gap-1.5 flex-1">
+            <span class="self-start text-[11px] font-semibold text-indigo-600 dark:text-violet-400">Participant</span>
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Participant: 2nd TECHNOSPARK 2026 (FICT)</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Horizon University Indonesia</p>
+            <div class="mt-auto pt-3 flex items-center justify-between border-t border-slate-200 dark:border-line text-xs text-slate-500 dark:text-slate-400">
+              <span>14 Dec 2026</span>
+              <button type="button" data-cert-open
                 data-cert-src="assets/certificate/certificate-255_technospark-2026.jpg"
-                data-cert-title="Participant — 2nd TECHNOSPARK 2026 (FICT)"
+                data-cert-title="Participant: 2nd TECHNOSPARK 2026 (FICT)"
                 data-cert-issuer="Horizon University Indonesia"
                 data-cert-date="14 December 2026"
-                data-cert-id="255/P-N/XII/14/2026">
-                Preview <svg class="icon icon--xs"><use href="#icon-arrow-up-right"/></svg>
-              </button>
+                data-cert-id="255/P-N/XII/14/2026"
+                class="font-medium text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-violet-400 transition-colors">Preview</button>
             </div>
           </div>
         </article>
 
-        <article class="certificate">
-          <button class="certificate__thumb" type="button" data-cert-open
+        <article class="flex flex-col rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel overflow-hidden">
+          <button type="button" data-cert-open
             data-cert-src="assets/certificate/certificate-055_innofest2025-2026_page-0001.jpg"
             data-cert-title="Innovation Festival IT SY 25/26 Even Semester"
             data-cert-issuer="Horizon University Indonesia"
             data-cert-date="31 May 2026"
             data-cert-id="055/IFI/V/31/2026"
-            aria-label="Preview Innovation Festival IT SY 25/26 certificate">
-            <img src="assets/certificate/certificate-055_innofest2025-2026_page-0001.jpg" alt="Sertifikat Innovation Festival IT SY 25/26" loading="lazy">
+            aria-label="Preview Innovation Festival IT SY 25/26 certificate"
+            class="aspect-[4/3] w-full overflow-hidden border-b border-slate-200 dark:border-line bg-slate-100">
+            <img src="assets/certificate/certificate-055_innofest2025-2026_page-0001.jpg" alt="Certificate Innovation Festival IT SY 25/26" width="800" height="600" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300">
           </button>
-          <div class="certificate__meta">
-            <span class="certificate__badge">Event</span>
-            <h2 class="certificate__name">Innovation Festival IT SY 25/26 Even Semester</h2>
-            <p class="certificate__issuer">Horizon University Indonesia</p>
-            <div class="certificate__footer">
-              <span class="certificate__id">31 May 2026 · 055/IFI/V/31/2026</span>
-              <button class="certificate__view-btn" type="button" data-cert-open
+          <div class="p-4 flex flex-col gap-1.5 flex-1">
+            <span class="self-start text-[11px] font-semibold text-indigo-600 dark:text-violet-400">Event</span>
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Innovation Festival IT SY 25/26 Even Semester</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Horizon University Indonesia</p>
+            <div class="mt-auto pt-3 flex items-center justify-between border-t border-slate-200 dark:border-line text-xs text-slate-500 dark:text-slate-400">
+              <span>31 May 2026</span>
+              <button type="button" data-cert-open
                 data-cert-src="assets/certificate/certificate-055_innofest2025-2026_page-0001.jpg"
                 data-cert-title="Innovation Festival IT SY 25/26 Even Semester"
                 data-cert-issuer="Horizon University Indonesia"
                 data-cert-date="31 May 2026"
-                data-cert-id="055/IFI/V/31/2026">
-                Preview <svg class="icon icon--xs"><use href="#icon-arrow-up-right"/></svg>
-              </button>
+                data-cert-id="055/IFI/V/31/2026"
+                class="font-medium text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-violet-400 transition-colors">Preview</button>
             </div>
           </div>
         </article>
 
-        <article class="certificate">
-          <button class="certificate__thumb" type="button" data-cert-open
+        <article class="flex flex-col rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel overflow-hidden">
+          <button type="button" data-cert-open
             data-cert-src="assets/certificate/certificate-mobile-legend.jpg"
             data-cert-title="Horizon E-Sport Championship Season 2 (HEC)"
             data-cert-issuer="Student Club Event E-Sport · Horizon University"
             data-cert-date="18 November 2026"
             data-cert-id="058/SCE/XI/18/2026"
-            aria-label="Preview Horizon E-Sport Championship Season 2 certificate">
-            <img src="assets/certificate/certificate-mobile-legend.jpg" alt="Sertifikat Horizon E-Sport Championship Season 2" loading="lazy">
+            aria-label="Preview Horizon E-Sport Championship Season 2 certificate"
+            class="aspect-[4/3] w-full overflow-hidden border-b border-slate-200 dark:border-line bg-slate-100">
+            <img src="assets/certificate/certificate-mobile-legend.jpg" alt="Certificate Horizon E-Sport Championship Season 2" width="800" height="600" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300">
           </button>
-          <div class="certificate__meta">
-            <span class="certificate__badge">Competition</span>
-            <h2 class="certificate__name">Horizon E-Sport Championship Season 2 (HEC)</h2>
-            <p class="certificate__issuer">Student Club Event E-Sport · Horizon University</p>
-            <div class="certificate__footer">
-              <span class="certificate__id">18 Nov 2026 · 058/SCE/XI/18/2026</span>
-              <button class="certificate__view-btn" type="button" data-cert-open
+          <div class="p-4 flex flex-col gap-1.5 flex-1">
+            <span class="self-start text-[11px] font-semibold text-indigo-600 dark:text-violet-400">Competition</span>
+            <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Horizon E-Sport Championship Season 2 (HEC)</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Student Club Event E-Sport · Horizon University</p>
+            <div class="mt-auto pt-3 flex items-center justify-between border-t border-slate-200 dark:border-line text-xs text-slate-500 dark:text-slate-400">
+              <span>18 Nov 2026</span>
+              <button type="button" data-cert-open
                 data-cert-src="assets/certificate/certificate-mobile-legend.jpg"
                 data-cert-title="Horizon E-Sport Championship Season 2 (HEC)"
                 data-cert-issuer="Student Club Event E-Sport · Horizon University"
                 data-cert-date="18 November 2026"
-                data-cert-id="058/SCE/XI/18/2026">
-                Preview <svg class="icon icon--xs"><use href="#icon-arrow-up-right"/></svg>
-              </button>
+                data-cert-id="058/SCE/XI/18/2026"
+                class="font-medium text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-violet-400 transition-colors">Preview</button>
             </div>
           </div>
         </article>
@@ -210,19 +246,21 @@
     </section>
   </main>
 
-  <dialog class="cert-modal" id="cert-modal" aria-labelledby="cert-modal-title">
-    <div class="cert-modal__head">
+  <dialog id="cert-modal" aria-labelledby="cert-modal-title" class="w-[min(92vw,900px)] rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel text-slate-900 dark:text-white p-0 overflow-hidden shadow-2xl">
+    <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-200 dark:border-line">
       <div>
-        <h2 class="cert-modal__title" id="cert-modal-title">Certificate</h2>
-        <p class="cert-modal__sub" id="cert-modal-sub"></p>
+        <h2 id="cert-modal-title" class="text-base font-semibold">Certificate</h2>
+        <p id="cert-modal-sub" class="text-xs text-slate-600 dark:text-slate-400 mt-0.5"></p>
       </div>
-      <button class="cert-modal__close" type="button" data-cert-close aria-label="Close preview">&times;</button>
+      <button type="button" data-cert-close aria-label="Close preview" class="w-9 h-9 rounded-full border border-slate-300 dark:border-line flex items-center justify-center text-lg leading-none hover:bg-slate-100 dark:hover:bg-ink">&times;</button>
     </div>
-    <div class="cert-modal__body">
-      <img class="cert-modal__img" id="cert-modal-img" src="" alt="">
+    <div class="p-4 bg-slate-100 dark:bg-ink">
+      <img id="cert-modal-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-lg mx-auto">
     </div>
   </dialog>
 
-  <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/three-scene.js" defer></script>
 </body>
 </html>

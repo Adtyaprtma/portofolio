@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive 3D Koi Pond | Aditya Pratama</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b5c6e;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #pond-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      touch-action: none;
+      cursor: crosshair;
+      background: radial-gradient(circle at 65% 30%, #19a7b8 0%, #0b5c6e 55%, #063847 100%);
+    }
+    .glass-bar {
+      background: rgba(8, 36, 48, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(165, 243, 252, 0.22);
+    }
+    .koi-card {
+      touch-action: none;
+      cursor: grab;
+      transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+    .koi-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(165, 243, 252, 0.65);
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .koi-card:active {
+      cursor: grabbing;
+      transform: scale(0.97);
+    }
+    a, button {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="font-sans text-white">
+
+  <canvas id="pond-canvas" aria-label="Interactive 3D Koi Pond"></canvas>
+
+  <!-- WebGL fallback -->
+  <div id="webgl-error" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 p-6 text-center">
+    <div class="max-w-sm space-y-3">
+      <h1 class="text-lg font-semibold">WebGL Not Available</h1>
+      <p class="text-sm text-slate-300">Please enable hardware acceleration or use a modern browser to explore the 3D Koi Pond.</p>
+      <a href="index.html" class="inline-block px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 font-semibold text-sm">Back to Portfolio</a>
+    </div>
+  </div>
+
+  <!-- Floating UI Layer -->
+  <div id="ui-layer" class="fixed inset-0 z-20 pointer-events-none transition-opacity duration-300 flex flex-col justify-between p-3 sm:p-5">
+
+    <!-- Top Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
+      <div class="glass-bar flex items-center gap-3 px-3.5 py-2 rounded-full">
+        <a href="index.html" class="text-xs font-medium text-cyan-200 hover:text-white transition-colors whitespace-nowrap">← Portfolio</a>
+        <span class="h-3.5 w-px bg-cyan-200/25" aria-hidden="true"></span>
+        <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap">Koi Pond</span>
+        <span id="fish-count" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-cyan-100 whitespace-nowrap">9 Koi</span>
+        <span id="model-status" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-100 whitespace-nowrap">Loading GLB...</span>
+      </div>
+
+      <!-- Controls -->
+      <nav aria-label="Pond controls" class="glass-bar flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-full">
+        <button id="btn-sound" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-full border border-transparent text-xs font-medium text-white/90 hover:bg-white/10 transition-colors">
+          <span>Sound</span>
+        </button>
+        <button id="btn-rain" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-full border border-transparent text-xs font-medium text-white/90 hover:bg-white/10 transition-colors">
+          Rain
+        </button>
+        <button id="btn-vortex" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-full border border-transparent text-xs font-medium text-white/90 hover:bg-white/10 transition-colors">
+          Whirlpool
+        </button>
+        <button id="btn-calm" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-full border border-transparent text-xs font-medium text-white/90 hover:bg-white/10 transition-colors">
+          Calm
+        </button>
+        <button id="btn-clear" type="button" class="px-3 py-1.5 rounded-full border border-transparent text-xs font-medium text-rose-200 hover:bg-rose-500/20 transition-colors">
+          Clear
+        </button>
+        <button id="btn-hide-ui" type="button" class="px-3 py-1.5 rounded-full border border-transparent text-xs font-medium text-white/80 hover:bg-white/10 transition-colors" title="Shortcut: H">
+          Hide UI
+        </button>
+      </nav>
+    </header>
+
+    <!-- Bottom Selection Dock -->
+    <div class="flex flex-col items-center gap-2 pointer-events-auto">
+      <p class="text-[11px] font-medium text-cyan-50/85 drop-shadow">
+        Click or drag a koi onto the pond · Drag water for ripples
+      </p>
+
+      <div class="glass-bar grid grid-cols-2 sm:grid-cols-4 gap-2 p-2 rounded-2xl w-full max-w-[600px]">
+        <button type="button" data-koi-card="kohaku" class="koi-card flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-white/15 bg-white/5 text-left">
+          <span class="w-8 h-8 rounded-full shrink-0 border border-white/40 shadow-inner" style="background: linear-gradient(135deg, #f8fafc 45%, #ef4444 45%, #dc2626 78%, #f8fafc 78%);"></span>
+          <span class="min-w-0">
+            <span class="block text-xs font-semibold truncate">Kohaku</span>
+            <span class="block text-[10px] text-cyan-100/75 truncate">White &amp; Red</span>
+          </span>
+        </button>
+
+        <button type="button" data-koi-card="showa" class="koi-card flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-white/15 bg-white/5 text-left">
+          <span class="w-8 h-8 rounded-full shrink-0 border border-white/40 shadow-inner" style="background: linear-gradient(135deg, #0f172a 38%, #dc2626 38%, #dc2626 68%, #f8fafc 68%);"></span>
+          <span class="min-w-0">
+            <span class="block text-xs font-semibold truncate">Showa</span>
+            <span class="block text-[10px] text-cyan-100/75 truncate">Dark Tricolor</span>
+          </span>
+        </button>
+
+        <button type="button" data-koi-card="ogon" class="koi-card flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-white/15 bg-white/5 text-left">
+          <span class="w-8 h-8 rounded-full shrink-0 border border-white/40 shadow-inner" style="background: linear-gradient(135deg, #d97706 10%, #fbbf24 55%, #fef08a 100%);"></span>
+          <span class="min-w-0">
+            <span class="block text-xs font-semibold truncate">Golden Ogon</span>
+            <span class="block text-[10px] text-cyan-100/75 truncate">Metallic Gold</span>
+          </span>
+        </button>
+
+        <button type="button" data-koi-card="platinum" class="koi-card flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-white/15 bg-white/5 text-left">
+          <span class="w-8 h-8 rounded-full shrink-0 border border-white/40 shadow-inner" style="background: linear-gradient(135deg, #cbd5e1 0%, #f8fafc 50%, #e2e8f0 100%);"></span>
+          <span class="min-w-0">
+            <span class="block text-xs font-semibold truncate">Platinum</span>
+            <span class="block text-[10px] text-cyan-100/75 truncate">Pearl White</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Restore UI button when hidden -->
+  <button id="btn-show-ui" type="button" class="hidden fixed bottom-4 right-4 z-30 glass-bar px-3.5 py-2 rounded-full text-xs font-medium text-white hover:bg-white/15 transition-colors">
+    Show UI (H)
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
+  <script src="js/koi-pond.js" defer></script>
+</body>
+</html>

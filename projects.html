@@ -1,145 +1,224 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All Projects — Aditya Pratama</title>
+  <title>All Projects | Aditya Pratama</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/main.css">
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            ink: '#0c0d0e',
+            panel: '#141518',
+            line: '#23252a',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/custom.css">
 </head>
-<body>
+<body data-theme="dark" class="min-h-screen bg-slate-50 text-slate-800 dark:bg-ink dark:text-slate-200 font-sans antialiased overflow-x-clip transition-colors duration-300">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="three-bg" aria-hidden="true"></canvas>
 
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></symbol>
     <symbol id="icon-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></g></symbol>
     <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" x2="17" y1="17" y2="7"/><polyline points="7 7 17 7 17 17"/></g></symbol>
-    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="12" y2="12"/><polyline points="12 19 5 12 12 5"/></g></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></g></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></symbol>
   </svg>
 
-  <header class="navbar">
-    <nav class="navbar__list" aria-label="Main navigation">
-      <a class="navbar__link" href="index.html">← Back to Home</a>
+  <header class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 w-[calc(100%-1.5rem)] max-w-fit">
+    <nav aria-label="Main navigation" class="rainbow-hover flex items-center gap-5 sm:gap-7 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full border border-slate-200 dark:border-line bg-white/90 dark:bg-panel/90 backdrop-blur-md shadow-lg shadow-slate-900/5 dark:shadow-black/40 text-xs sm:text-sm font-medium">
+      <a href="index.html" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap transition-colors">← Home</a>
+      <a href="projects.html" class="text-slate-900 dark:text-white whitespace-nowrap">Projects</a>
+      <a href="certificates.html" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap transition-colors">Certificates</a>
     </nav>
+    <button type="button" data-theme-toggle aria-label="Toggle theme" class="rainbow-hover relative flex items-center justify-center w-11 h-11 shrink-0 rounded-full border border-slate-200 dark:border-line bg-white/90 dark:bg-panel/90 text-amber-500 dark:text-slate-300 shadow-lg transition-transform duration-500">
+      <svg class="w-4 h-4" data-sun-icon aria-hidden="true" style="display:none"><use href="#icon-sun"/></svg>
+      <svg class="w-4 h-4" data-moon-icon aria-hidden="true"><use href="#icon-moon"/></svg>
+    </button>
   </header>
 
-  <main class="container">
-    <section class="section">
-      <div style="margin-bottom: 3rem;">
-        <h1 class="section__title" style="font-size: 3rem; margin-bottom: 0.5rem;">All Projects</h1>
-        <p style="color: var(--color-text-muted); font-size: 1rem;">A collection of projects I've built and contributed to</p>
+  <main class="relative z-10 max-w-[920px] mx-auto px-5 sm:px-8 pt-28 sm:pt-36 pb-16">
+    <section>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Portfolio archive</p>
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">All Projects</h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">9 projects built and contributed to</p>
+        </div>
+        <button type="button" data-three-toggle aria-pressed="false" class="inline-flex items-center gap-2 h-10 px-3.5 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition-colors">
+          <span class="w-2 h-2 rounded-full bg-indigo-500 dark:bg-violet-400" aria-hidden="true"></span>
+          <span data-three-label>3D Active</span>
+        </button>
       </div>
 
-      <div class="projects">
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/savior-wish.png" alt="savior wish" loading="lazy"></div>
-          <div class="project__meta">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="reveal group flex flex-col">
+          <a href="https://adtyaprtma.github.io/NexGear/" target="_blank" rel="noreferrer" class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 flex flex-col justify-between overflow-hidden hover:border-indigo-500 transition-colors">
+            <span class="self-start text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/10 border border-white/15">Live Landing Page</span>
             <div>
-              <h3 class="project__name">Savior wish — wish for student savior</h3>
-              <p class="project__status">Deployed</p>
+              <p class="text-2xl font-bold tracking-tight">NexGear</p>
+              <p class="text-xs text-slate-300 mt-1">adtyaprtma.github.io/NexGear</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma/savior-wish.git" target="_blank" rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm"><use href="#icon-code"/></svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit Website"><svg class="icon icon--sm"><use href="#icon-arrow-up-right"/></svg></a>
+          </a>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">NexGear</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed · Live Demo</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/Adtyaprtma/NexGear" target="_blank" rel="noreferrer" aria-label="View NexGear code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://adtyaprtma.github.io/NexGear/" target="_blank" rel="noreferrer" aria-label="Visit NexGear live landing page" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
 
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/Xinister-Launcher.png" alt="Launcher App" loading="lazy"></div>
-          <div class="project__meta">
+        <article class="reveal reveal-delay-1 group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/savior-wish.png" alt="Savior wish preview" width="640" height="400" fetchpriority="high" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name">Xinistar — Launcher App</h3>
-              <p class="project__status">Deployed</p>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Savior wish: wish for student savior</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma/Xinister-Launcher.git" target="_blank" rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm"><use href="#icon-code"/></svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit Website"><svg class="icon icon--sm"><use href="#icon-arrow-up-right"/></svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma/savior-wish.git" target="_blank" rel="noreferrer" aria-label="View code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
 
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/flowheart.png" alt="FlowHeart preview" loading="lazy"></div>
-          <div class="project__meta">
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/Xinister-Launcher.png" alt="Xinister Launcher preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name">FlowHeart — Heart Rate Monitor UI</h3>
-              <p class="project__status">Deployed</p>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Xinister: Launcher App</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm"><use href="#icon-code"/></svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit Website"><svg class="icon icon--sm"><use href="#icon-arrow-up-right"/></svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma/Xinister-Launcher.git" target="_blank" rel="noreferrer" aria-label="View code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
 
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/Nexo.png" alt="Nexo" loading="lazy"></div>
-          <div class="project__meta">
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/flowheart.png" alt="FlowHeart preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name">Nexo — Dynamic island for windows</h3>
-              <p class="project__status">Deployed</p>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">FlowHeart: Heart Rate Monitor UI</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma/Nexo_App.git" target="_blank" rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm"><use href="#icon-code"/></svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit Website"><svg class="icon icon--sm"><use href="#icon-arrow-up-right"/></svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="View code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
 
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/Vaulta1.png" alt="Vaulta preview" loading="lazy"></div>
-          <div class="project__meta">
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/Nexo.png" alt="Nexo preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name">Vaulta — Personal Finance</h3>
-              <p class="project__status">Deployed</p>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Nexo: Dynamic Island for Windows</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma/Vaulta.git" target="_blank" rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm"><use href="#icon-code"/></svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit Website"><svg class="icon icon--sm"><use href="#icon-arrow-up-right"/></svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma/Nexo_App.git" target="_blank" rel="noreferrer" aria-label="View code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
 
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/student-savior.png" alt="Student Savior preview" loading="lazy"></div>
-          <div class="project__meta">
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/Vaulta1.png" alt="Vaulta preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name">Student Savior</h3>
-              <p class="project__status">Deployed</p>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Vaulta: Personal Finance</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/Adjieshyam/Savior.git" target="_blank" rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm"><use href="#icon-code"/></svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit Website"><svg class="icon icon--sm"><use href="#icon-arrow-up-right"/></svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma/Vaulta.git" target="_blank" rel="noreferrer" aria-label="View code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
 
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/unity-car.png" alt="Unity Car Game" loading="lazy"></div>
-          <div class="project__meta">
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/student-savior.png" alt="Student Savior preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name">Unity 3D Car Game</h3>
-              <p class="project__status">In Development</p>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Student Savior</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm"><use href="#icon-code"/></svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/Adjieshyam/Savior.git" target="_blank" rel="noreferrer" aria-label="View code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
 
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/webshose.png" alt="Web Project" loading="lazy"></div>
-          <div class="project__meta">
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/unity-car.png" alt="Unity 3D Car Game preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name">Webshose — Ecommerce Website</h3>
-              <p class="project__status">Deployed</p>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Unity 3D Car Game</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">In Development</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm"><use href="#icon-code"/></svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="View code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/webshose.png" alt="Webshose Ecommerce Website preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Webshose: Ecommerce Website</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="View code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
             </div>
           </div>
         </article>
@@ -147,6 +226,8 @@
     </section>
   </main>
 
-  <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/three-scene.js" defer></script>
 </body>
 </html>

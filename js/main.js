@@ -1,82 +1,109 @@
-// Form kontak via FormSubmit.co
+// Contact form via FormSubmit.co with inline accessible status
 const contactForm = document.querySelector('[data-contact-form]');
 if (contactForm) {
+  const statusEl = contactForm.querySelector('[data-form-status]');
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
+
   contactForm.setAttribute('action', 'https://formsubmit.co/ajax/adityapratama6963@gmail.com');
   contactForm.setAttribute('method', 'POST');
+
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (!statusEl || !submitBtn) return;
+
+    const name = contactForm.elements.name?.value.trim();
+    const email = contactForm.elements.email?.value.trim();
+    const message = contactForm.elements.message?.value.trim();
+
+    if (!name || !email || !message) {
+      statusEl.textContent = 'Please fill in your name, email, and message.';
+      statusEl.className = 'text-xs font-medium text-rose-500 dark:text-rose-400';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    statusEl.textContent = 'Sending message...';
+    statusEl.className = 'text-xs font-medium text-slate-600 dark:text-slate-400';
+
     fetch(contactForm.action, {
       method: 'POST',
-      body: new FormData(contactForm)
+      body: new FormData(contactForm),
     })
-    .then(response => response.json())
-    .then(() => {
-      alert('Message sent successfully!');
-      contactForm.reset();
-    })
-    .catch(() => {
-      alert('Error sending message. Please try again.');
-    });
+      .then((response) => {
+        if (!response.ok) throw new Error('Request failed');
+        return response.json();
+      })
+      .then(() => {
+        statusEl.textContent = 'Message sent successfully. Thank you for reaching out.';
+        statusEl.className = 'text-xs font-medium text-emerald-600 dark:text-emerald-400';
+        contactForm.reset();
+      })
+      .catch(() => {
+        statusEl.textContent = 'Could not send message. Please email adityapratama6963@gmail.com directly.';
+        statusEl.className = 'text-xs font-medium text-rose-500 dark:text-rose-400';
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+      });
   });
 }
 
-// Like button: Dummy persistence
+// Like button with localStorage persistence
 const likeBtn = document.querySelector('[data-like-btn]');
 const likeCount = document.querySelector('[data-like-count]');
-if (likeBtn) {
-  let count = parseInt(localStorage.getItem('likeCount') || '48');
+if (likeBtn && likeCount) {
+  let count = parseInt(localStorage.getItem('likeCount') || '48', 10);
   let liked = localStorage.getItem('isLiked') === 'true';
 
-  const update = () => {
+  const updateLike = () => {
     likeCount.textContent = `${count} Likes`;
-    if (liked) likeBtn.style.color = 'var(--color-text-strong)';
+    likeBtn.setAttribute('aria-pressed', String(liked));
+    if (liked) {
+      likeBtn.classList.add('text-rose-500', 'border-rose-500/40');
+    }
   };
 
   likeBtn.addEventListener('click', () => {
     if (!liked) {
       count++;
       liked = true;
-      localStorage.setItem('likeCount', count);
+      localStorage.setItem('likeCount', String(count));
       localStorage.setItem('isLiked', 'true');
-      update();
+      updateLike();
     }
   });
-  update();
+  updateLike();
 }
 
-// Theme toggle
+// Theme toggle synced with Tailwind `dark` class and View Transitions circular animation
 const themeToggle = document.querySelector('[data-theme-toggle]');
 const sunIcon = document.querySelector('[data-sun-icon]');
 const moonIcon = document.querySelector('[data-moon-icon]');
 
+const applyThemeClass = (theme) => {
+  const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  document.body.setAttribute('data-theme', theme);
+  if (sunIcon && moonIcon) {
+    sunIcon.style.display = isDark ? 'none' : 'block';
+    moonIcon.style.display = isDark ? 'block' : 'none';
+  }
+};
+
+const initialTheme = localStorage.getItem('theme') || 'dark';
+applyThemeClass(initialTheme);
+
 if (themeToggle) {
-  const currentTheme = localStorage.getItem('theme') || 'dark';
-  document.body.setAttribute('data-theme', currentTheme);
-  
-  const updateIcons = (theme) => {
-    if (theme === 'light') {
-      sunIcon.style.display = 'block';
-      moonIcon.style.display = 'none';
-    } else {
-      sunIcon.style.display = 'none';
-      moonIcon.style.display = 'block';
-    }
-  };
-  
-  updateIcons(currentTheme);
-  
   themeToggle.addEventListener('click', (event) => {
-    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    const isDark = document.documentElement.classList.contains('dark');
     const newTheme = isDark ? 'light' : 'dark';
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const applyTheme = () => {
-      document.body.setAttribute('data-theme', newTheme);
+    const commitTheme = () => {
+      applyThemeClass(newTheme);
       localStorage.setItem('theme', newTheme);
-      updateIcons(newTheme);
     };
 
-    // Rotate button 180deg saat toggle + efek burst saat masuk mode terang
     themeToggle.style.transform = 'rotate(180deg)';
     setTimeout(() => {
       themeToggle.style.transform = '';
@@ -89,9 +116,8 @@ if (themeToggle) {
       setTimeout(() => themeToggle.classList.remove('theme-toggle--burst'), 600);
     }
 
-    // Animasi transisi tema melingkar (View Transitions API)
     if (!document.startViewTransition || prefersReducedMotion) {
-      applyTheme();
+      commitTheme();
       return;
     }
 
@@ -103,49 +129,39 @@ if (themeToggle) {
       Math.max(y, window.innerHeight - y)
     );
 
-    const transition = document.startViewTransition(() => {
-      applyTheme();
-    });
-
-    transition.ready.then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${endRadius}px at ${x}px ${y}px)`
-          ]
-        },
-        {
-          duration: 550,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          pseudoElement: '::view-transition-new(root)'
-        }
-      );
-    }).catch(() => {});
+    const transition = document.startViewTransition(commitTheme);
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 550,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      })
+      .catch(() => {});
   });
 }
 
-// ============================================================
-// Accordion "What I do?": klik service untuk buka/tutup deskripsi.
-// Satu-satunya service yang terbuka berganti saat item lain diklik.
-// ============================================================
+// Service accordion
 const services = document.querySelectorAll('.service');
-
 services.forEach((service) => {
   const head = service.querySelector('.service__head');
-
   if (!head) return;
 
   head.addEventListener('click', () => {
     const wasOpen = service.classList.contains('service--open');
-
-    // Tutup semua service yang lain.
     services.forEach((other) => {
       other.classList.remove('service--open');
       other.querySelector('.service__head')?.setAttribute('aria-expanded', 'false');
     });
-
-    // Klik ulang pada item yang terbuka => melipat kembali.
     if (!wasOpen) {
       service.classList.add('service--open');
       head.setAttribute('aria-expanded', 'true');
@@ -153,132 +169,124 @@ services.forEach((service) => {
   });
 });
 
-// ============================================================
-// Terminal "hacker": animasi mengetik baris demi baris, lalu loop.
-// Baris statis di HTML dipakai sebagai fallback jika JS dimatikan.
-// ============================================================
+// Terminal typing animation (respects prefers-reduced-motion)
 const terminalContent = document.querySelector('.terminal__content');
-
 if (terminalContent && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const unreachable = /(\d{1,3}\.){3}\d{1,3}(?!\.\d)/;
-
-  // Nurse script terminal — persis seperti baris statis di index.html.
   const terminalScript = [
-    'aditya@horizon:~$ sudo ./init_identity --tag "Tamaa"',
-    '[ OK ] Identity: Aditya Pratama (Tamaa)',
-    '[ OK ] Role: Informatics Student · Karawang · Sem 3',
-    '[ OK ] University: Horizon University Indonesia',
+    'aditya@horizon:~$ whoami',
+    'Aditya Pratama (Tamaa) | Informatics Student, Sem 3',
     'aditya@horizon:~$ cat focus.txt',
     '> Web dev · Game dev (Unity) · UI/UX Design',
+    'aditya@horizon:~$ stack --active',
+    '> Three.js · Tailwind CSS · JS · C# · Python',
     'aditya@horizon:~$ projects --list',
-    '> MINERVA AI        [ DEPLOYED ]',
-    '> Camera Tracking   [ ON DEV     ]',
+    '> Savior Wish       [ DEPLOYED ]',
+    '> Xinister Launcher [ DEPLOYED ]',
     '> FlowHeart         [ DEPLOYED ]',
-    '> Unity 3D Car Game [ ON DEV     ]',
-    'aditya@horizon:~$ ./debug --error "haunting" --hours 4',
-    '> Scanning stack... 0x7f3a... patched!',
-    '> Error solved. Dopamine hit acquired.',
+    '> Nexo              [ DEPLOYED ]',
+    '> Vaulta            [ DEPLOYED ]',
     'aditya@horizon:~$ mindset --print',
     '> "I wonder if I can build this?" -> "let\'s try."',
-    'aditya@horizon:~$ echo $DREAM',
-    '> Learning to build web, games, and design.',
     'aditya@horizon:~$ ssh tamaa@github --repo adtyaprtma',
-    '> Connection established. _'
+    '> Connection established.',
   ];
 
-  // Karakter acak untuk efek "decode" ala hacker.
-  const glitchChars = '!<>-_\\/[]{}—=+*^?#________@$%&';
-
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-  // Tulis 1 baris per karakter dengan kecepatan acak.
-  async function typeLine(line, text) {
-    for (let i = 1; i <= text.length; i++) {
-      line.textContent = text.slice(0, i);
-      line.appendChild(cursor);
-      // Kecepatan acak + jeda mikro biar terasa "hidup".
-      await sleep(10 + Math.random() * 40);
-      if (Math.random() < 0.04) await sleep(90 + Math.random() * 120);
-    }
-  }
-
-  // Mulai baris dengan beberapa karakter sampah lalu "terurai" jadi teks asli.
-  async function glitchLine(line, text) {
-    line.appendChild(cursor);
-    const previewLen = Math.min(10, text.length);
-
-    for (let i = 0; i < 4; i++) {
-      let garbage = '';
-      for (let j = 0; j < previewLen; j++) {
-        garbage += glitchChars[Math.floor(Math.random() * glitchChars.length)];
-      }
-      line.textContent = garbage;
-      line.appendChild(cursor);
-      await sleep(40);
-    }
-
-    if (unreachable.test(text) || text.includes('>')) {
-      terminalContent.classList.add('terminal--glitch');
-      await sleep(160);
-      terminalContent.classList.remove('terminal--glitch');
-    }
-  }
-
   const cursor = document.createElement('span');
   cursor.className = 'terminal__cursor';
   cursor.setAttribute('aria-hidden', 'true');
 
-  async function runTerminal() {
-    // Hapus baris statis, lalu jalankan animasi selamanya.
-    terminalContent.replaceChildren();
+  async function typeLine(line, text) {
+    for (let i = 1; i <= text.length; i++) {
+      line.textContent = text.slice(0, i);
+      line.appendChild(cursor);
+      await sleep(16 + Math.random() * 26);
+    }
+  }
 
+  async function runTerminal() {
+    terminalContent.replaceChildren();
     for (;;) {
       for (const text of terminalScript) {
         const line = document.createElement('span');
-        line.className = 'terminal__line';
+        line.className = text.startsWith('aditya@')
+          ? 'block text-indigo-600 dark:text-violet-400'
+          : 'block text-slate-700 dark:text-slate-300';
         terminalContent.appendChild(line);
-
-        await glitchLine(line, text);
         await typeLine(line, text);
-        await sleep(140 + Math.random() * 160);
+        await sleep(160);
       }
-
-      // Jeda di akhir "sesi" sebelum mulai lagi dari atas.
-      await sleep(2800);
+      await sleep(3200);
       terminalContent.replaceChildren();
     }
   }
 
   runTerminal();
 }
+
+// Music player widget
 const player = document.querySelector('[data-player]');
 if (player) {
   const audio = new Audio();
   const tracks = [...player.querySelectorAll('.player__track')];
   const cover = player.querySelector('[data-cover]');
   const playBtn = player.querySelector('[data-play]');
-  const icon = playBtn.querySelector('use');
-  let i = 0;
+  const icon = playBtn?.querySelector('use');
+  let current = 0;
 
-  const load = (n) => {
-    i = (n + tracks.length) % tracks.length;
-    tracks.forEach((t, k) => t.classList.toggle('player__track--current', k === i));
-    audio.src = tracks[i].dataset.src;
-    cover.src = tracks[i].dataset.cover;
+  const load = (index) => {
+    current = (index + tracks.length) % tracks.length;
+    tracks.forEach((track, k) => {
+      const isCurrent = k === current;
+      track.classList.toggle('text-slate-900', isCurrent);
+      track.classList.toggle('dark:text-white', isCurrent);
+      track.classList.toggle('font-semibold', isCurrent);
+      track.classList.toggle('text-slate-500', !isCurrent);
+      track.classList.toggle('dark:text-slate-400', !isCurrent);
+    });
+    audio.src = tracks[current].dataset.src;
+    if (cover) cover.src = tracks[current].dataset.cover;
   };
+
   const play = () => audio.play().catch(() => {});
 
-  audio.addEventListener('play', () => { icon.setAttribute('href', '#icon-pause'); playBtn.setAttribute('aria-label', 'Pause'); });
-  audio.addEventListener('pause', () => { icon.setAttribute('href', '#icon-play'); playBtn.setAttribute('aria-label', 'Play'); });
-  audio.addEventListener('ended', () => { load(i + 1); play(); });
+  audio.addEventListener('play', () => {
+    icon?.setAttribute('href', '#icon-pause');
+    playBtn?.setAttribute('aria-label', 'Pause');
+  });
+  audio.addEventListener('pause', () => {
+    icon?.setAttribute('href', '#icon-play');
+    playBtn?.setAttribute('aria-label', 'Play');
+  });
+  audio.addEventListener('ended', () => {
+    load(current + 1);
+    play();
+  });
 
-  playBtn.addEventListener('click', () => (audio.paused ? play() : audio.pause()));
-  player.querySelector('[data-prev]').addEventListener('click', () => { load(i - 1); play(); });
-  player.querySelector('[data-next]').addEventListener('click', () => { load(i + 1); play(); });
-  tracks.forEach((t, k) => t.addEventListener('click', () => (k === i ? playBtn.click() : (load(k), play()))));
+  if (tracks.length > 0) load(0);
+
+  playBtn?.addEventListener('click', () => (audio.paused ? play() : audio.pause()));
+  player.querySelector('[data-prev]')?.addEventListener('click', () => {
+    load(current - 1);
+    play();
+  });
+  player.querySelector('[data-next]')?.addEventListener('click', () => {
+    load(current + 1);
+    play();
+  });
+  tracks.forEach((track, k) => {
+    track.addEventListener('click', () => {
+      if (k === current) {
+        playBtn?.click();
+      } else {
+        load(k);
+        play();
+      }
+    });
+  });
 }
 
-// Modal preview sertifikat (index.html & certificates.html)
+// Certificate preview modal
 const certModal = document.getElementById('cert-modal');
 if (certModal) {
   const modalImg = document.getElementById('cert-modal-img');
@@ -308,33 +316,64 @@ if (certModal) {
   });
 }
 
-// Tambahkan di akhir file js/main.js
-// Animasi Hero dengan GSAP
-window.addEventListener('load', () => {
-  if (window.gsap) {
-    gsap.registerPlugin(ScrollTrigger);
+// Blog preview modal so every "Read note" action works
+const blogModal = document.getElementById('blog-modal');
+if (blogModal) {
+  const blogImg = document.getElementById('blog-modal-img');
+  const blogTitle = document.getElementById('blog-modal-title');
+  const blogDate = document.getElementById('blog-modal-date');
+  const blogBody = document.getElementById('blog-modal-body');
+  const closeBlogBtn = blogModal.querySelector('[data-blog-close]');
 
-    // Hero animation
-    gsap.from(".hero-item", {
-      y: 40,
-      opacity: 0,
-      duration: 1,
-      stagger: 0.15,
-      ease: "power3.out"
+  document.querySelectorAll('[data-blog-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      blogImg.src = btn.dataset.blogImg || '';
+      blogImg.alt = btn.dataset.blogTitle || 'Article cover';
+      blogTitle.textContent = btn.dataset.blogTitle || '';
+      blogDate.textContent = btn.dataset.blogDate || '';
+      blogBody.textContent = btn.dataset.blogBody || '';
+      if (typeof blogModal.showModal === 'function') {
+        blogModal.showModal();
+      }
     });
+  });
 
-    // Reveal animation for sections
-    gsap.utils.toArray(".section").forEach((section) => {
-      gsap.from(section, {
-        scrollTrigger: {
-          trigger: section,
-          start: "top 85%",
-        },
-        y: 30,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out"
-      });
-    });
+  closeBlogBtn?.addEventListener('click', () => blogModal.close());
+  blogModal.addEventListener('click', (e) => {
+    if (e.target === blogModal) blogModal.close();
+  });
+}
+
+// ============================================================
+// Scroll progress bar & Scroll Reveal animations
+// ============================================================
+const progressBar = document.getElementById('scroll-progress');
+if (progressBar) {
+  const updateProgress = () => {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    progressBar.style.transform = `scaleX(${ratio})`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+}
+
+const revealItems = document.querySelectorAll('.reveal');
+if (revealItems.length > 0) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    revealItems.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealItems.forEach((el) => revealObserver.observe(el));
   }
-});
+}

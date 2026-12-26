@@ -1,730 +1,650 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aditya Pratama (Tamaa) — Informatics Student &amp; Creative Developer</title>
+  <title>Aditya Pratama (Tamaa) | Informatics Student &amp; Creative Developer</title>
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/main.css">
+  <!-- Prevent theme flash before Tailwind renders -->
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
 
-  <!-- GSAP & ScrollTrigger CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            ink: '#0c0d0e',
+            panel: '#141518',
+            line: '#23252a',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/custom.css">
 </head>
 
-<body>
+<body data-theme="dark" class="min-h-screen bg-slate-50 text-slate-800 dark:bg-ink dark:text-slate-200 font-sans antialiased overflow-x-clip transition-colors duration-300">
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Interactive Three.js WebGL Background -->
+  <canvas id="three-bg" aria-hidden="true"></canvas>
+
+  <!-- SVG Icon Sprite -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="icon-github" viewBox="0 0 24 24">
-      <path
-        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-    </symbol>
-    <symbol id="icon-linkedin" viewBox="0 0 24 24">
-      <path
-        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-    </symbol>
-    <symbol id="icon-mail" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect width="20" height="16" x="2" y="4" rx="2" />
-        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-      </g>
-    </symbol>
-    <symbol id="icon-monitor" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect width="20" height="14" x="2" y="5" rx="2" />
-        <path d="M6 10h.01M10 10h.01M14 10h.01" />
-      </g>
-    </symbol>
-    <symbol id="icon-phone" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect width="14" height="20" x="5" y="2" rx="2" />
-        <path d="M12 18h.01" />
-      </g>
-    </symbol>
-    <symbol id="icon-pen-tool" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m12 19 7-7 3 3-7 7-3-3z" />
-        <path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-        <path d="m2 2 7.586 7.586" />
-        <circle cx="11" cy="11" r="2" />
-      </g>
-    </symbol>
-    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m6 9 6 6 6-6" />
-      </g>
-    </symbol>
-    <symbol id="icon-code" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="16 18 22 12 16 6" />
-        <polyline points="8 6 2 12 8 18" />
-      </g>
-    </symbol>
-    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="7" x2="17" y1="17" y2="7" />
-        <polyline points="7 7 17 7 17 17" />
-      </g>
-    </symbol>
-    <symbol id="icon-heart" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path
-          d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-      </g>
-    </symbol>
-    <symbol id="icon-astro" viewBox="0 0 24 24">
-      <path
-        d="M8.857 3h6.286l7.857 18h-4.714l-1.571-3.6H7.285L5.714 21H1L8.857 3zm-.286 10.8h6.858L12 5.4 8.571 13.8z" />
-    </symbol>
-    <symbol id="icon-netlify" viewBox="0 0 24 24">
-      <path d="M12 1 23 12 12 23 1 12z" />
-    </symbol>
-    <symbol id="icon-spotify" viewBox="0 0 24 24">
-      <path
-        d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.5 17.3c-.2.3-.6.4-.9.2-2.5-1.5-5.6-1.9-9.3-1-.4.1-.7-.2-.8-.5-.1-.4.2-.7.5-.8 4.1-.9 7.6-.5 10.3 1.2.3.2.4.6.2.9zm1.5-3.3c-.3.4-.8.5-1.2.3-3-1.8-7.5-2.4-11-1.3-.4.1-.9-.1-1-.6-.1-.4.1-.9.6-1 4.1-1.2 9.1-.6 12.4 1.5.4.1.5.7.2 1.1zm.1-3.4C15.5 8.4 9.5 8.2 6 9.3c-.5.2-1.1-.1-1.2-.7-.2-.5.1-1.1.7-1.2 4.1-1.2 10.7-1 14.8 1.4.5.3.7.9.4 1.4-.3.5-.9.7-1.6.4z" />
-    </symbol>
-    <symbol id="icon-prev" viewBox="0 0 24 24">
-      <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
-    </symbol>
-    <symbol id="icon-play" viewBox="0 0 24 24">
-      <path d="M8 5v14l11-7z" />
-    </symbol>
-    <symbol id="icon-pause" viewBox="0 0 24 24">
-      <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
-    </symbol>
-    <symbol id="icon-next" viewBox="0 0 24 24">
-      <path d="m6 18 8.5-6L6 6v12zm9-12v12h2V6h-2z" />
-    </symbol>
-    <symbol id="icon-sun" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="4" />
-        <path
-          d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
-      </g>
-    </symbol>
-    <symbol id="icon-moon" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-      </g>
-    </symbol>
-    <symbol id="icon-instagram" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
-        <circle cx="17.5" cy="6.5" r="1.5" />
-      </g>
-    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+    <symbol id="icon-monitor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01"/></g></symbol>
+    <symbol id="icon-gamepad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></g></symbol>
+    <symbol id="icon-pen-tool" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></g></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></g></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" x2="17" y1="17" y2="7"/><polyline points="7 7 17 7 17 17"/></g></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></g></symbol>
+    <symbol id="icon-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path fill="currentColor" d="m6 18 8.5-6L6 6v12zm9-12v12h2V6h-2z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></g></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><circle cx="17.5" cy="6.5" r="1.5"/></g></symbol>
   </svg>
 
-  <!-- Navigasi -->
-  <header class="navbar">
-    <nav class="navbar__list" aria-label="Navigasi utama">
-      <a class="navbar__link navbar__link--active" href="#hero">Home</a>
-      <a class="navbar__link" href="#about">About</a>
-      <a class="navbar__link" href="#projects">Projects</a>
-      <a class="navbar__link" href="#blog">Blog</a>
-      <a class="navbar__link navbar__link--status" href="#contact">
-        <span class="navbar__dot"></span>
-        Contact
-      </a>
+  <!-- Floating Navbar (only glass surface on page) -->
+  <header class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 w-[calc(100%-1.5rem)] max-w-fit">
+    <nav aria-label="Main navigation" class="rainbow-hover flex items-center gap-4 sm:gap-7 px-4 sm:px-7 py-2.5 sm:py-3 rounded-full border border-slate-200 dark:border-line bg-white/90 dark:bg-panel/90 backdrop-blur-md shadow-lg shadow-slate-900/5 dark:shadow-black/40 text-xs sm:text-sm font-medium overflow-x-auto">
+      <a href="#hero" class="text-slate-900 dark:text-white whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 rounded">Home</a>
+      <a href="#about" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 rounded">About</a>
+      <a href="#projects" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 rounded">Projects</a>
+      <a href="#certificates" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 rounded">Certificates</a>
+      <a href="#contact" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 rounded">Contact</a>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
-      <svg class="icon icon--sm" data-sun-icon style="display:none">
-        <use href="#icon-sun" />
-      </svg>
-      <svg class="icon icon--sm" data-moon-icon>
-        <use href="#icon-moon" />
-      </svg>
+
+    <button type="button" data-theme-toggle aria-label="Toggle theme" class="rainbow-hover relative flex items-center justify-center w-11 h-11 shrink-0 rounded-full border border-slate-200 dark:border-line bg-white/90 dark:bg-panel/90 text-amber-500 dark:text-slate-300 shadow-lg shadow-slate-900/5 dark:shadow-black/40 transition-transform duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+      <svg class="w-4 h-4" data-sun-icon aria-hidden="true" style="display:none"><use href="#icon-sun"/></svg>
+      <svg class="w-4 h-4" data-moon-icon aria-hidden="true"><use href="#icon-moon"/></svg>
     </button>
   </header>
 
-  <main class="container">
+  <main class="relative z-10 max-w-[920px] mx-auto px-5 sm:px-8 pt-28 sm:pt-36 pb-12">
 
     <!-- Hero -->
-    <section class="hero" id="hero">
-      <p class="hero__greeting hero-item">Hi, I'm Aditya Pratama (Tamaa) — Informatics Student · Karawang · Semester 3 @
-        Horizon University</p>
+    <section id="hero" class="scroll-mt-28 mb-20 sm:mb-28">
+      <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 mb-3">
+        Aditya Pratama (Tamaa) · Informatics Student · Horizon University Indonesia, Karawang
+      </p>
 
-      <div class="hero__intro">
-        <h1 class="hero__title hero-item">Creative<br>Developer</h1>
-        <p class="hero__description hero-item">
-          3rd semester Informatics student at Horizon University Indonesia, Karawang. Passionate about exploring
-          <span class="hero__highlight">web dev</span>, building games, and diving into UI/UX. Exploring the fun in
-          debugging and turning curiosity into functional code.
-        </p>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center mb-8">
+        <div class="md:col-span-7">
+          <h1 class="text-4xl sm:text-5xl md:text-[56px] font-bold tracking-tight leading-[1.06] text-slate-900 dark:text-white mb-5">
+            Creative<br>Developer
+          </h1>
+          <p class="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            3rd semester Informatics student building responsive
+            <span class="font-semibold text-indigo-600 dark:text-violet-400">web applications</span>,
+            3D games in Unity, and clean UI/UX interfaces. Interactive Three.js background powered by Tailwind CSS.
+          </p>
+        </div>
+
+        <!-- Dedicated Interactive 3D Viewport (visible right above the fold) -->
+        <div class="md:col-span-5 flex flex-col items-center">
+          <div class="relative w-full h-[250px] sm:h-[280px] rounded-2xl border border-slate-200 dark:border-line bg-white/60 dark:bg-panel/60 overflow-hidden">
+            <canvas id="hero-3d" aria-label="Interactive 3D koi fish swimming in miniature pond"></canvas>
+            <span class="pointer-events-none absolute bottom-2.5 right-3 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              Drag to rotate Koi 3D
+            </span>
+          </div>
+        </div>
       </div>
 
-      <div class="hero__socials hero-item">
-        <a class="icon-btn" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer"
-          aria-label="GitHub Profile">
-          <svg class="icon">
-            <use href="#icon-github" />
-          </svg>
+      <div class="flex flex-wrap items-center gap-3 mb-8">
+        <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="GitHub Profile" class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-violet-400 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+          <svg class="w-4 h-4" aria-hidden="true"><use href="#icon-github"/></svg>
         </a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/aditya-pratama-a3a086324" target="_blank" rel="noreferrer"
-          aria-label="LinkedIn Profile">
-          <svg class="icon">
-            <use href="#icon-linkedin" />
-          </svg>
+        <a href="https://www.linkedin.com/in/aditya-pratama-a3a086324" target="_blank" rel="noreferrer" aria-label="LinkedIn Profile" class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-violet-400 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+          <svg class="w-4 h-4" aria-hidden="true"><use href="#icon-linkedin"/></svg>
         </a>
-        <a class="icon-btn" href="mailto:adityapratama6963@gmail.com" aria-label="Email Contact">
-          <svg class="icon">
-            <use href="#icon-mail" />
-          </svg>
+        <a href="mailto:adityapratama6963@gmail.com" aria-label="Email Contact" class="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-violet-400 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+          <svg class="w-4 h-4" aria-hidden="true"><use href="#icon-mail"/></svg>
+        </a>
+        <button type="button" data-three-toggle aria-pressed="false" class="inline-flex items-center gap-2 h-11 px-4 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+          <span class="w-2 h-2 rounded-full bg-indigo-500 dark:bg-violet-400" aria-hidden="true"></span>
+          <span data-three-label>3D Active</span>
+        </button>
+        <a href="koi-pond.html" class="inline-flex items-center gap-2 h-11 px-4 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-xs font-semibold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500">
+          Open Fullscreen Koi Pond →
         </a>
       </div>
 
-      <div class="tech-stack hero-item">
-        <span class="tech-stack__item"><img class="tech-stack__icon" src="assets/tech/javascript.webp" alt="" width="16"
-            height="16" loading="lazy"> JavaScript</span>
-        <span class="tech-stack__item"><img class="tech-stack__icon" src="assets/tech/java.svg" alt="" width="16"
-            height="16" loading="lazy"> Java</span>
-        <span class="tech-stack__item"><img class="tech-stack__icon" src="assets/tech/python.svg" alt="" width="16"
-            height="16" loading="lazy"> Python</span>
-        <span class="tech-stack__item"><img class="tech-stack__icon" src="assets/tech/cpp.webp" alt="" width="16"
-            height="16" loading="lazy"> C++</span>
-        <span class="tech-stack__item"><img class="tech-stack__icon" src="assets/tech/csharp.webp" alt="" width="16"
-            height="16" loading="lazy"> Unity / C#</span>
-        <span class="tech-stack__item"><img class="tech-stack__icon" src="assets/tech/figma.webp" alt="" width="16"
-            height="16" loading="lazy"> Figma</span>
-        <span class="tech-stack__item"><img class="tech-stack__icon" src="assets/tech/git.webp" alt="" width="16"
-            height="16" loading="lazy"> Git (Learning)</span>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-slate-200 dark:border-line text-xs font-medium text-slate-600 dark:text-slate-400">
+        <span class="inline-flex items-center gap-2"><img src="assets/tech/javascript.webp" alt="" width="16" height="16" class="w-4 h-4 object-contain">JavaScript</span>
+        <span class="inline-flex items-center gap-2"><img src="assets/tech/java.svg" alt="" width="16" height="16" class="w-4 h-4 object-contain">Java</span>
+        <span class="inline-flex items-center gap-2"><img src="assets/tech/python.svg" alt="" width="16" height="16" class="w-4 h-4 object-contain">Python</span>
+        <span class="inline-flex items-center gap-2"><img src="assets/tech/cpp.webp" alt="" width="16" height="16" class="w-4 h-4 object-contain">C++</span>
+        <span class="inline-flex items-center gap-2"><img src="assets/tech/csharp.webp" alt="" width="16" height="16" class="w-4 h-4 object-contain">Unity / C#</span>
+        <span class="inline-flex items-center gap-2"><img src="assets/tech/figma.webp" alt="" width="16" height="16" class="w-4 h-4 object-contain">Figma</span>
+        <span class="inline-flex items-center gap-2"><img src="assets/tech/git.webp" alt="" width="16" height="16" class="w-4 h-4 object-contain">Git</span>
       </div>
     </section>
 
     <!-- What I do -->
-    <section class="section">
-      <h2 class="section__title">What I do?</h2>
+    <section class="reveal scroll-mt-28 mb-20 sm:mb-28">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-6">What I do</h2>
 
-      <div class="services">
-        <div class="services__list">
-          <div class="service">
-            <button class="service__head" type="button" aria-expanded="false">
-              <div class="service__main">
-                <svg class="icon service__icon">
-                  <use href="#icon-monitor" />
-                </svg>
-                <span class="service__label">Web Development</span>
-              </div>
-              <svg class="icon service__chevron">
-                <use href="#icon-chevron-down" />
-              </svg>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+        <div class="flex flex-col gap-3">
+          <div class="service rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel p-4 transition-colors">
+            <button type="button" aria-expanded="false" class="service__head flex items-center justify-between w-full text-left text-slate-900 dark:text-white font-medium text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 rounded">
+              <span class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-indigo-600 dark:text-violet-400" aria-hidden="true"><use href="#icon-monitor"/></svg>
+                Web Development
+              </span>
+              <svg class="service__chevron w-4 h-4 text-slate-500 transition-transform duration-200" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
             </button>
-            <div class="service__desc">
-              <p>Building responsive landing pages and websites with semantic HTML, CSS, and vanilla JavaScript.
-                Currently exploring modern tooling, Git workflows, and turning curiosity into functional code.</p>
+            <div class="service__desc border-slate-200 dark:border-line">
+              <div>
+                <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  Building responsive landing pages and web apps with semantic HTML, Tailwind CSS, JavaScript, and Three.js interactive graphics.
+                </p>
+              </div>
             </div>
           </div>
-          <div class="service">
-            <button class="service__head" type="button" aria-expanded="false">
-              <div class="service__main">
-                <svg class="icon service__icon">
-                  <use href="#icon-phone" />
-                </svg>
-                <span class="service__label">Game Development</span>
-              </div>
-              <svg class="icon service__chevron">
-                <use href="#icon-chevron-down" />
-              </svg>
+
+          <div class="service rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel p-4 transition-colors">
+            <button type="button" aria-expanded="false" class="service__head flex items-center justify-between w-full text-left text-slate-900 dark:text-white font-medium text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 rounded">
+              <span class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-indigo-600 dark:text-violet-400" aria-hidden="true"><use href="#icon-gamepad"/></svg>
+                Game Development
+              </span>
+              <svg class="service__chevron w-4 h-4 text-slate-500 transition-transform duration-200" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
             </button>
-            <div class="service__desc">
-              <p>Exploring 2D and 3D game mechanics in Unity Engine using custom C# logic and visual scripting — vehicle
-                controller physics, terrain collision handling, and a classic-style 2D platformer as the first
-                milestone.</p>
+            <div class="service__desc border-slate-200 dark:border-line">
+              <div>
+                <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  Exploring 2D and 3D game mechanics in Unity Engine using custom C# logic, vehicle controller physics, and terrain collision handling.
+                </p>
+              </div>
             </div>
           </div>
-          <div class="service">
-            <button class="service__head" type="button" aria-expanded="false">
-              <div class="service__main">
-                <svg class="icon service__icon">
-                  <use href="#icon-pen-tool" />
-                </svg>
-                <span class="service__label">UI/UX Design &amp; Prototyping</span>
-              </div>
-              <svg class="icon service__chevron">
-                <use href="#icon-chevron-down" />
-              </svg>
+
+          <div class="service rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel p-4 transition-colors">
+            <button type="button" aria-expanded="false" class="service__head flex items-center justify-between w-full text-left text-slate-900 dark:text-white font-medium text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 rounded">
+              <span class="flex items-center gap-3">
+                <svg class="w-4 h-4 text-indigo-600 dark:text-violet-400" aria-hidden="true"><use href="#icon-pen-tool"/></svg>
+                UI/UX Design &amp; Prototyping
+              </span>
+              <svg class="service__chevron w-4 h-4 text-slate-500 transition-transform duration-200" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
             </button>
-            <div class="service__desc">
-              <p>Designing interfaces in Figma with a Design Thinking approach — like FlowHeart, a desktop heart-rate
-                monitoring app focused on clean telemetry visualization that's intuitive to read.</p>
+            <div class="service__desc border-slate-200 dark:border-line">
+              <div>
+                <p class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  Designing interfaces in Figma with a Design Thinking approach, such as FlowHeart, a desktop heart-rate monitoring UI focused on readable telemetry.
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="terminal" aria-hidden="true">
-          <div class="terminal__content">
-            <span class="terminal__line">aditya@horizon:~$ whoami</span>
-            <span class="terminal__line">Aditya Pratama — Informatics student, Karawang</span>
-            <span class="terminal__line">aditya@horizon:~$ cat focus.txt</span>
-            <span class="terminal__line">Web dev · Game dev (Unity) · UI/UX Design</span>
-            <span class="terminal__line">aditya@horizon:~$ ./debug --hours 4 --error "haunting"</span>
-            <span class="terminal__line">&gt; Error solved. Dopamine hit acquired.</span>
-            <span class="terminal__line">aditya@horizon:~$ projects --list</span>
-            <span class="terminal__line">MINERVA AI · Camera Tracking · FlowHeart</span>
-            <span class="terminal__line">RunBeyond · Unity 3D Car Game</span>
-            <span class="terminal__line">aditya@horizon:~$ mindset --print</span>
-            <span class="terminal__line">"I wonder if I can build this?" —&gt; "well, let's try."</span>
-            <span class="terminal__line">aditya@horizon:~$ _</span>
+        <div aria-hidden="true" class="rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-[#0a0b0d] p-4 font-mono text-[11px] leading-relaxed overflow-hidden flex items-center">
+          <div class="terminal__content w-full space-y-0.5 text-slate-700 dark:text-slate-300">
+            <span class="block text-indigo-600 dark:text-violet-400">aditya@horizon:~$ whoami</span>
+            <span class="block">Aditya Pratama (Tamaa) | Informatics Student, Sem 3</span>
+            <span class="block text-indigo-600 dark:text-violet-400">aditya@horizon:~$ stack --active</span>
+            <span class="block">&gt; Three.js · Tailwind CSS · JS · C# · Python</span>
+            <span class="block text-indigo-600 dark:text-violet-400">aditya@horizon:~$ ssh tamaa@github --repo adtyaprtma</span>
+            <span class="block">&gt; Connection established.</span>
           </div>
         </div>
+      </div>
     </section>
 
     <!-- About -->
-    <section class="section" id="about">
-      <div class="about">
-        <div class="about__header">
-          <p class="section__eyebrow">Get to know me</p>
-          <h2 class="section__title">About Me</h2>
+    <section id="about" class="reveal scroll-mt-28 mb-20 sm:mb-28">
+      <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Get to know me</p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-8">About Me</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+        <div class="md:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+          <p>Hi, I'm <strong class="text-slate-900 dark:text-white font-semibold">Aditya Pratama</strong> (Tamaa), a 3rd semester Informatics student at Horizon University Indonesia, Karawang.</p>
+          <p>I enjoy building interactive web experiences, experimenting with 3D graphics in Three.js and Unity, and turning curiosity into working software.</p>
+          <p>When I'm not coding, you'll find me:</p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
+            <li>Experimenting with game mechanics in Unity</li>
+            <li>Designing UI/UX interfaces in Figma</li>
+            <li>Listening to music from the playlist below</li>
+            <li>Debugging tricky code and learning modern web tooling</li>
+          </ul>
+          <p class="pt-1 font-medium text-slate-800 dark:text-slate-200">
+            Mindset: <span class="text-indigo-600 dark:text-violet-400 font-semibold">"I wonder if I can build this?" → "Well, let's try."</span>
+          </p>
         </div>
-        <div class="about__grid">
-          <div class="about__content">
-            <p>Hi, I'm <strong>Aditya Pratama</strong> (Tamaa), a 3rd semester Informatics student at Horizon University
-              Indonesia, Karawang.</p>
-            <p>I'm passionate about building things that live on the web — from responsive landing pages to interactive
-              experiences. I love turning ideas into functional code and exploring the creative side of development.</p>
-            <p>When I'm not coding, you'll find me:</p>
-            <ul style="margin-left: 1.25rem; margin-bottom: 1rem; color: var(--color-text-muted);">
-              <li>Experimenting with game mechanics in Unity</li>
-              <li>Designing UI/UX interfaces in Figma</li>
-              <li>Listening to music (check out my playlist below!)</li>
-              <li>Learning new technologies and debugging mysterious errors</li>
-            </ul>
-            <p>My philosophy: <span class="about__highlight">"I wonder if I can build this?" → "Well, let's try."</span>
-            </p>
+
+        <div class="md:col-span-5 flex flex-col items-center gap-6">
+          <div class="about-avatar-ring w-44 h-44 sm:w-48 sm:h-48 p-1 rounded-full border border-slate-300 dark:border-line bg-white dark:bg-panel overflow-hidden">
+            <img src="assets/avatar.jpeg" alt="Aditya Pratama" width="192" height="192" fetchpriority="high" class="w-full h-full object-cover object-center rounded-full">
           </div>
-          <div class="about__side">
-            <div class="about__avatar">
-              <img src="assets/avatar.jpeg" alt="Aditya Pratama" loading="lazy">
+
+          <dl class="w-full grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel p-3.5">
+              <dt class="text-xs text-slate-600 dark:text-slate-400">Semester</dt>
+              <dd class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">3rd</dd>
             </div>
-            <div class="about__stats">
-              <div class="about__stat">
-                <span class="about__stat__number">3rd</span>
-                <span class="about__stat__label">Semester</span>
-              </div>
-              <div class="about__stat">
-                <span class="about__stat__number">6+</span>
-                <span class="about__stat__label">Projects</span>
-              </div>
-              <div class="about__stat">
-                <span class="about__stat__number">3</span>
-                <span class="about__stat__label">Focus Areas</span>
-              </div>
-              <div class="about__stat">
-                <span class="about__stat__number">1</span>
-                <span class="about__stat__label">Year Learning</span>
-              </div>
+            <div class="rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel p-3.5">
+              <dt class="text-xs text-slate-600 dark:text-slate-400">Projects</dt>
+              <dd class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">9</dd>
             </div>
-          </div>
-        </div>
-        <div class="about__skills">
-          <span class="about__skill"><img src="assets/tech/javascript.webp" alt="" width="16" height="16">
-            JavaScript</span>
-          <span class="about__skill"><img src="assets/tech/java.svg" alt="" width="16" height="16"> Java</span>
-          <span class="about__skill"><img src="assets/tech/python.svg" alt="" width="16" height="16"> Python</span>
-          <span class="about__skill"><img src="assets/tech/cpp.webp" alt="" width="16" height="16"> C++</span>
-          <span class="about__skill"><img src="assets/tech/csharp.webp" alt="" width="16" height="16"> Unity / C#</span>
-          <span class="about__skill"><img src="assets/tech/figma.webp" alt="" width="16" height="16"> Figma</span>
-          <span class="about__skill"><img src="assets/tech/git.webp" alt="" width="16" height="16"> Git</span>
+            <div class="rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel p-3.5">
+              <dt class="text-xs text-slate-600 dark:text-slate-400">Certificates</dt>
+              <dd class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">6</dd>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel p-3.5">
+              <dt class="text-xs text-slate-600 dark:text-slate-400">Focus Areas</dt>
+              <dd class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">3</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
     <!-- Projects -->
-    <section class="section" id="projects">
-      <p class="section__eyebrow">My work</p>
-      <h2 class="section__title">Projects</h2>
+    <section id="projects" class="reveal scroll-mt-28 mb-20 sm:mb-28">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">My work</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Projects</h2>
+        </div>
+        <a href="projects.html" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-indigo-500 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+          View all projects →
+        </a>
+      </div>
 
-      <div class="projects">
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/savior-wish.png" alt="savior wish"></div>
-          <div class="project__meta">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="reveal group flex flex-col">
+          <a href="https://adtyaprtma.github.io/NexGear/" target="_blank" rel="noreferrer" class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 flex flex-col justify-between overflow-hidden hover:border-indigo-500 transition-colors">
+            <span class="self-start text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/10 border border-white/15">Live Landing Page</span>
             <div>
-              <h3 class="project__name"> Savior wish — wish for student savior</h3>
-              <p class="project__status">Deployed</p>
+              <p class="text-2xl font-bold tracking-tight">NexGear</p>
+              <p class="text-xs text-slate-300 mt-1">adtyaprtma.github.io/NexGear</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma/savior-wish.git" target="_blank"
-                rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm">
-                  <use href="#icon-code" />
-                </svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer"
-                aria-label="Visit Website"><svg class="icon icon--sm">
-                  <use href="#icon-arrow-up-right" />
-                </svg></a>
+          </a>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">NexGear</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed · Live Demo</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/Adtyaprtma/NexGear" target="_blank" rel="noreferrer" aria-label="View NexGear code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://adtyaprtma.github.io/NexGear/" target="_blank" rel="noreferrer" aria-label="Visit NexGear live landing page" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/Xinister-Launcher.png" alt="Launcher App"></div>
-          <div class="project__meta">
+
+        <article class="reveal reveal-delay-1 group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/savior-wish.png" alt="Savior wish preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name"> Xinistar — Launcher App </h3>
-              <p class="project__status">Deployed</p>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Savior wish: wish for student savior</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma/Xinister-Launcher.git"
-                target="_blank" rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm">
-                  <use href="#icon-code" />
-                </svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer"
-                aria-label="Visit Website"><svg class="icon icon--sm">
-                  <use href="#icon-arrow-up-right" />
-                </svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma/savior-wish.git" target="_blank" rel="noreferrer" aria-label="View Savior wish code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit Savior wish repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/flowheart.png" alt="FlowHeart preview"></div>
-          <div class="project__meta">
+
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/Xinister-Launcher.png" alt="Xinister Launcher App preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name">FlowHeart — Heart Rate Monitor UI</h3>
-              <p class="project__status">Deployed</p>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Xinister: Launcher App</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank"
-                rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm">
-                  <use href="#icon-code" />
-                </svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank"
-                rel="noreferrer" aria-label="Visit Website"><svg class="icon icon--sm">
-                  <use href="#icon-arrow-up-right" />
-                </svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma/Xinister-Launcher.git" target="_blank" rel="noreferrer" aria-label="View Xinister code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit Xinister repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/Nexo.png" alt="Nexo"></div>
-          <div class="project__meta">
+
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/flowheart.png" alt="FlowHeart Heart Rate Monitor UI preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name">Nexo — Dynamic island for windows</h3>
-              <p class="project__status">Deployed</p>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">FlowHeart: Heart Rate Monitor UI</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma/Nexo_App.git" target="_blank"
-                rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm">
-                  <use href="#icon-code" />
-                </svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer"
-                aria-label="Visit Website"><svg class="icon icon--sm">
-                  <use href="#icon-arrow-up-right" />
-                </svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="View FlowHeart code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit FlowHeart repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/Vaulta1.png" alt="Vaulta preview"></div>
-          <div class="project__meta">
+
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/Nexo.png" alt="Nexo Dynamic Island for Windows preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name">Vaulta — Personal Finance</h3>
-              <p class="project__status">Deployed</p>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Nexo: Dynamic Island for Windows</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma/Vaulta.git" target="_blank"
-                rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm">
-                  <use href="#icon-code" />
-                </svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer"
-                aria-label="Visit Website"><svg class="icon icon--sm">
-                  <use href="#icon-arrow-up-right" />
-                </svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma/Nexo_App.git" target="_blank" rel="noreferrer" aria-label="View Nexo code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit Nexo repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
-        <article class="project">
-          <div class="project__thumb"><img src="assets/project/student-savior.png" alt="Student Savior preview"></div>
-          <div class="project__meta">
+
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/Vaulta1.png" alt="Vaulta Personal Finance preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
             <div>
-              <h3 class="project__name">Student Savior</h3>
-              <p class="project__status">Deployed</p>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Vaulta: Personal Finance</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
             </div>
-            <div class="project__actions">
-              <a class="icon-btn icon-btn--sm" href="https://github.com/Adjieshyam/Savior.git" target="_blank"
-                rel="noreferrer" aria-label="View Code"><svg class="icon icon--sm">
-                  <use href="#icon-code" />
-                </svg></a>
-              <a class="icon-btn icon-btn--sm" href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer"
-                aria-label="Visit Website"><svg class="icon icon--sm">
-                  <use href="#icon-arrow-up-right" />
-                </svg></a>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/adtyaprtma/Vaulta.git" target="_blank" rel="noreferrer" aria-label="View Vaulta code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit Vaulta repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="group flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl border border-slate-200 dark:border-line bg-slate-100 dark:bg-panel overflow-hidden">
+            <img src="assets/project/student-savior.png" alt="Student Savior preview" width="640" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 px-1">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Student Savior</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Deployed</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="https://github.com/Adjieshyam/Savior.git" target="_blank" rel="noreferrer" aria-label="View Student Savior code" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-code"/></svg></a>
+              <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="Visit Student Savior repository" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
             </div>
           </div>
         </article>
       </div>
-
-      <a class="pill-link" href="projects.html">
-        View all projects →
-      </a>
     </section>
 
     <!-- Certificates -->
-    <section class="section" id="certificates">
-      <p class="section__eyebrow">Achievements</p>
-      <h2 class="section__title">Certificates</h2>
+    <section id="certificates" class="reveal scroll-mt-28 mb-20 sm:mb-28">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Achievements</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Certificates</h2>
+        </div>
+        <a href="certificates.html" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-slate-300 dark:border-line bg-white dark:bg-panel text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-indigo-500 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+          View all certificates →
+        </a>
+      </div>
 
-      <div class="certificates">
-        <article class="certificate">
-          <button class="certificate__thumb" type="button" data-cert-open
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="flex flex-col rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel overflow-hidden">
+          <button type="button" data-cert-open
             data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Front-End &amp; Back-End Development - DEX - Universitas Horizon Indonesia (1)_page-0001.jpg"
             data-cert-title="Front-End &amp; Back-End Development"
             data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
             data-cert-date="30 November 2026"
             data-cert-id="21213347840-8/DTA/BLSDM.Komdigi/2026"
-            aria-label="Preview Front-End &amp; Back-End Development certificate">
-            <img src="assets/certificate/Sertifikat_ADITYA PRATAMA_Front-End &amp; Back-End Development - DEX - Universitas Horizon Indonesia (1)_page-0001.jpg" alt="Sertifikat Front-End &amp; Back-End Development" loading="lazy">
+            aria-label="Preview Front-End and Back-End Development certificate"
+            class="aspect-[4/3] w-full overflow-hidden border-b border-slate-200 dark:border-line bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-500">
+            <img src="assets/certificate/Sertifikat_ADITYA PRATAMA_Front-End &amp; Back-End Development - DEX - Universitas Horizon Indonesia (1)_page-0001.jpg" alt="Certificate Front-End and Back-End Development" width="800" height="600" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300">
           </button>
-          <div class="certificate__meta">
-            <span class="certificate__badge">Training · 289 JP</span>
-            <h3 class="certificate__name">Front-End &amp; Back-End Development</h3>
-            <p class="certificate__issuer">KOMDIGI · Digital Talent Academy · Horizon University</p>
-            <div class="certificate__footer">
-              <span class="certificate__id">30 Nov 2026</span>
-              <button class="certificate__view-btn" type="button" data-cert-open
+          <div class="p-4 flex flex-col gap-1.5 flex-1">
+            <span class="self-start text-[11px] font-semibold text-indigo-600 dark:text-violet-400">Training · 289 JP</span>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Front-End &amp; Back-End Development</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400">KOMDIGI · Digital Talent Academy · Horizon University</p>
+            <div class="mt-auto pt-3 flex items-center justify-between border-t border-slate-200 dark:border-line text-xs text-slate-500 dark:text-slate-400">
+              <span>30 Nov 2026</span>
+              <button type="button" data-cert-open
                 data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Front-End &amp; Back-End Development - DEX - Universitas Horizon Indonesia (1)_page-0001.jpg"
                 data-cert-title="Front-End &amp; Back-End Development"
                 data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
                 data-cert-date="30 November 2026"
-                data-cert-id="21213347840-8/DTA/BLSDM.Komdigi/2026">
-                Preview <svg class="icon icon--xs"><use href="#icon-arrow-up-right"/></svg>
+                data-cert-id="21213347840-8/DTA/BLSDM.Komdigi/2026"
+                class="font-medium text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-violet-400 transition-colors">
+                Preview
               </button>
             </div>
           </div>
         </article>
 
-        <article class="certificate">
-          <button class="certificate__thumb" type="button" data-cert-open
+        <article class="flex flex-col rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel overflow-hidden">
+          <button type="button" data-cert-open
             data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Programming Fundamental - DEX - Universitas Horizon Indonesia_page-0001.jpg"
             data-cert-title="Programming Fundamental"
             data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
             data-cert-date="30 October 2026"
             data-cert-id="21213345840-7/DTA/BLSDM.Komdigi/2026"
-            aria-label="Preview Programming Fundamental certificate">
-            <img src="assets/certificate/Sertifikat_ADITYA PRATAMA_Programming Fundamental - DEX - Universitas Horizon Indonesia_page-0001.jpg" alt="Sertifikat Programming Fundamental" loading="lazy">
+            aria-label="Preview Programming Fundamental certificate"
+            class="aspect-[4/3] w-full overflow-hidden border-b border-slate-200 dark:border-line bg-slate-100 focus-visible:outline-2 focus-visible:outline-indigo-500">
+            <img src="assets/certificate/Sertifikat_ADITYA PRATAMA_Programming Fundamental - DEX - Universitas Horizon Indonesia_page-0001.jpg" alt="Certificate Programming Fundamental" width="800" height="600" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300">
           </button>
-          <div class="certificate__meta">
-            <span class="certificate__badge">Training · 102 JP</span>
-            <h3 class="certificate__name">Programming Fundamental</h3>
-            <p class="certificate__issuer">KOMDIGI · Digital Talent Academy · Horizon University</p>
-            <div class="certificate__footer">
-              <span class="certificate__id">30 Oct 2026</span>
-              <button class="certificate__view-btn" type="button" data-cert-open
+          <div class="p-4 flex flex-col gap-1.5 flex-1">
+            <span class="self-start text-[11px] font-semibold text-indigo-600 dark:text-violet-400">Training · 102 JP</span>
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Programming Fundamental</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400">KOMDIGI · Digital Talent Academy · Horizon University</p>
+            <div class="mt-auto pt-3 flex items-center justify-between border-t border-slate-200 dark:border-line text-xs text-slate-500 dark:text-slate-400">
+              <span>30 Oct 2026</span>
+              <button type="button" data-cert-open
                 data-cert-src="assets/certificate/Sertifikat_ADITYA PRATAMA_Programming Fundamental - DEX - Universitas Horizon Indonesia_page-0001.jpg"
                 data-cert-title="Programming Fundamental"
                 data-cert-issuer="KOMDIGI · Digital Talent Academy · Horizon University"
                 data-cert-date="30 October 2026"
-                data-cert-id="21213345840-7/DTA/BLSDM.Komdigi/2026">
-                Preview <svg class="icon icon--xs"><use href="#icon-arrow-up-right"/></svg>
+                data-cert-id="21213345840-7/DTA/BLSDM.Komdigi/2026"
+                class="font-medium text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-violet-400 transition-colors">
+                Preview
               </button>
             </div>
           </div>
         </article>
       </div>
-
-      <a class="pill-link" href="certificates.html">
-        View all certificates →
-      </a>
     </section>
 
-    <!-- Blog -->
-    <section class="section" id="blog">
-      <div class="blog">
-        <div class="blog__header">
-          <p class="section__eyebrow">Latest thoughts</p>
-          <h2 class="section__title">Blog</h2>
-        </div>
-        <div class="blog__grid">
-          <article class="blog__post">
-            <div class="blog__thumbnail">
-              <img src="assets/project/flowheart.png" alt="Blog post thumbnail" loading="lazy">
-            </div>
-            <div class="blog__content">
-              <time class="blog__date" datetime="2026-12-15">December 15, 2026</time>
-              <h3 class="blog__title">Building FlowHeart: Designing a Heart Rate Monitor UI</h3>
-              <p class="blog__excerpt">Exploring the process of creating a clean, intuitive desktop heart-rate
-                monitoring interface focused on telemetry visualization...</p>
-              <a href="#" class="blog__read-more">Read more →</a>
-            </div>
-          </article>
-          <article class="blog__post">
-            <div class="blog__thumbnail">
-              <img src="assets/project/unity-car.png" alt="Blog post thumbnail" loading="lazy">
-            </div>
-            <div class="blog__content">
-              <time class="blog__date" datetime="2026-12-10">December 10, 2026</time>
-              <h3 class="blog__title">First Steps with Unity: Vehicle Physics</h3>
-              <p class="blog__excerpt">Diving into Unity Engine and C# to build a 3D car game with custom vehicle
-                controller physics and terrain collision handling...</p>
-              <a href="#" class="blog__read-more">Read more →</a>
-            </div>
-          </article>
-          <article class="blog__post">
-            <div class="blog__thumbnail">
-              <img src="assets/project/savior-wish.png" alt="Blog post thumbnail" loading="lazy">
-            </div>
-            <div class="blog__content">
-              <time class="blog__date" datetime="2026-12-05">December 5, 2026</time>
-              <h3 class="blog__title">Savior Wish: Building a Student Management Tool</h3>
-              <p class="blog__excerpt">How I collaborated with the team to create a practical web-based tool for student
-                management and wish fulfillment...</p>
-              <a href="#" class="blog__read-more">Read more →</a>
-            </div>
-          </article>
-          <article class="blog__post">
-            <div class="blog__thumbnail">
-              <img src="assets/project/vaulta-final.png" alt="Blog post thumbnail" loading="lazy">
-            </div>
-            <div class="blog__content">
-              <time class="blog__date" datetime="2026-11-28">November 28, 2026</time>
-              <h3 class="blog__title">My Design Thinking Journey with Figma</h3>
-              <p class="blog__excerpt">Exploring UI/UX design principles through a Design Thinking approach and
-                prototyping in Figma...</p>
-              <a href="#" class="blog__read-more">Read more →</a>
-            </div>
-          </article>
-        </div>
+    <!-- Blog / Notes -->
+    <section id="blog" class="reveal scroll-mt-28 mb-20 sm:mb-28">
+      <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Latest notes</p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-8">Blog</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="flex flex-col rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel overflow-hidden">
+          <div class="aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-ink">
+            <img src="assets/project/flowheart.png" alt="FlowHeart interface" width="640" height="360" loading="lazy" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4 flex flex-col flex-1">
+            <time class="text-xs text-slate-500 dark:text-slate-400 mb-1" datetime="2026-12-15">December 15, 2026</time>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-2">Building FlowHeart: Designing a Heart Rate Monitor UI</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">Creating a readable desktop heart-rate monitoring interface focused on telemetry visualization.</p>
+            <button type="button" data-blog-open
+              data-blog-img="assets/project/flowheart.png"
+              data-blog-title="Building FlowHeart: Designing a Heart Rate Monitor UI"
+              data-blog-date="December 15, 2026"
+              data-blog-body="FlowHeart started as a UI/UX exploration in Figma focused on making live heart-rate telemetry calm and scannable at a glance. I prioritized clear numeric hierarchy, high-contrast status indicators, and minimal visual clutter so users can read trends quickly."
+              class="mt-auto self-start text-xs font-semibold text-indigo-600 dark:text-violet-400 hover:underline">
+              Read note
+            </button>
+          </div>
+        </article>
+
+        <article class="flex flex-col rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel overflow-hidden">
+          <div class="aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-ink">
+            <img src="assets/project/unity-car.png" alt="Unity 3D Car Game" width="640" height="360" loading="lazy" class="w-full h-full object-cover">
+          </div>
+          <div class="p-4 flex flex-col flex-1">
+            <time class="text-xs text-slate-500 dark:text-slate-400 mb-1" datetime="2026-12-10">December 10, 2026</time>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-2">First Steps with Unity: Vehicle Physics</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">Diving into Unity Engine and C# to build a 3D car game with custom vehicle controller physics.</p>
+            <button type="button" data-blog-open
+              data-blog-img="assets/project/unity-car.png"
+              data-blog-title="First Steps with Unity: Vehicle Physics"
+              data-blog-date="December 10, 2026"
+              data-blog-body="Building a 3D car controller in Unity taught me how wheel colliders, suspension damping, and center of mass shape how a vehicle feels on terrain. Tuning small physics parameters made a huge difference in handling and fun."
+              class="mt-auto self-start text-xs font-semibold text-indigo-600 dark:text-violet-400 hover:underline">
+              Read note
+            </button>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="section" id="contact">
-      <p class="section__eyebrow">Let's talk</p>
-      <h2 class="section__title">Contact</h2>
+    <section id="contact" class="reveal scroll-mt-28 mb-20">
+      <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Let's talk</p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-8">Contact</h2>
 
-      <div class="contact">
-        <div class="contact__info">
-          <p class="contact__text">Want to discuss game mechanics, web ideas, or UI/UX explorations? Feel free to reach
-            out.</p>
-          <div class="contact__location">Location: <span>Karawang, West Java, Indonesia</span></div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col justify-between gap-4">
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Want to discuss game mechanics, web ideas, or UI/UX explorations? Feel free to reach out.
+          </p>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Location: <span class="text-slate-900 dark:text-white font-medium">Karawang, West Java, Indonesia</span>
+          </p>
         </div>
 
-        <div class="contact__form">
-          <form class="form" data-contact-form>
-            <div>
-              <label class="sr-only" for="name">Name</label>
-              <input class="form__control" id="name" name="name" type="text" placeholder="Name">
-            </div>
-            <div>
-              <label class="sr-only" for="email">Email</label>
-              <input class="form__control" id="email" name="email" type="email" placeholder="Email">
-            </div>
-            <div>
-              <label class="sr-only" for="message">Message</label>
-              <textarea class="form__control form__control--textarea" id="message" name="message" rows="4"
-                placeholder="Message"></textarea>
-            </div>
-            <button class="form__submit" type="submit">Submit</button>
-          </form>
-        </div>
+        <form data-contact-form class="md:col-span-7 flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel p-5">
+          <div>
+            <label for="name" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required class="w-full h-11 px-3.5 rounded-lg border border-slate-300 dark:border-line bg-slate-50 dark:bg-ink text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label for="email" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
+            <input id="email" name="email" type="email" placeholder="email@example.com" required class="w-full h-11 px-3.5 rounded-lg border border-slate-300 dark:border-line bg-slate-50 dark:bg-ink text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label for="message" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-line bg-slate-50 dark:bg-ink text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button type="submit" class="h-11 px-5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-ink text-sm font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+              Send Message
+            </button>
+            <p data-form-status role="status" aria-live="polite" class="text-xs"></p>
+          </div>
+        </form>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-      <div class="footer__grid">
-        <div class="footer__social">
-          <div class="footer__social-links">
-            <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="GitHub"><svg
-                class="icon">
-                <use href="#icon-github" />
-              </svg></a>
-            <a href="https://www.instagram.com/kh4slanaaa/" target="_blank" rel="noreferrer" aria-label="Instagram"><svg
-                class="icon">
-                <use href="#icon-instagram" />
-              </svg></a>
-            <a href="mailto:adityapratama6963@gmail.com" aria-label="Mail"><svg class="icon">
-                <use href="#icon-mail" />
-              </svg></a>
+    <footer class="pt-8 border-t border-slate-200 dark:border-line">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start mb-10">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <a href="https://github.com/adtyaprtma" target="_blank" rel="noreferrer" aria-label="GitHub" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"><svg class="w-5 h-5" aria-hidden="true"><use href="#icon-github"/></svg></a>
+            <a href="https://www.instagram.com/kh4slanaaa/" target="_blank" rel="noreferrer" aria-label="Instagram" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"><svg class="w-5 h-5" aria-hidden="true"><use href="#icon-instagram"/></svg></a>
+            <a href="mailto:adityapratama6963@gmail.com" aria-label="Mail" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"><svg class="w-5 h-5" aria-hidden="true"><use href="#icon-mail"/></svg></a>
           </div>
-          <div>
-            <button class="pill-btn" type="button" data-like-btn>
-              <svg class="icon icon--xs">
-                <use href="#icon-heart" />
-              </svg>
-              <span data-like-count>10M Likes</span>
-            </button>
-          </div>
+          <button type="button" data-like-btn aria-pressed="false" class="self-start inline-flex items-center gap-2 h-9 px-3.5 rounded-full border border-slate-300 dark:border-line bg-white dark:bg-panel text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition-colors">
+            <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-heart"/></svg>
+            <span data-like-count>48 Likes</span>
+          </button>
         </div>
 
-        <div class="footer__credits">
-          <div class="footer__credit">
-            <span>Built with</span>
-            <strong>HTML, CSS &amp; JS</strong>
-          </div>
-          <div class="footer__credit">
-            <span>Styled with</span>
-            <strong>CSS</strong>
-          </div>
-          <div class="footer__credit">
-            <span>Deployed on</span>
-            <strong><svg class="icon icon--xs icon--netlify">
-                <use href="#icon-netlify" />
-              </svg> Netlify</strong>
-          </div>
+        <div class="flex flex-col gap-1.5 text-xs text-slate-600 dark:text-slate-400">
+          <div>Built with <strong class="text-slate-900 dark:text-white font-medium">Three.js &amp; Tailwind CSS</strong></div>
+          <div>Deployed on <strong class="text-slate-900 dark:text-white font-medium">Netlify</strong></div>
+          <div>Interactive <strong class="text-slate-900 dark:text-white font-medium">WebGL 3D Scene</strong></div>
         </div>
 
-        <div class="player" data-player>
-          <div class="player__top">
-            <div class="player__cover">
-              <img data-cover src="assets/music/cover1.jpg" alt="" width="48" height="48">
+        <!-- Music Player -->
+        <div data-player class="rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel p-3.5 text-xs">
+          <div class="flex items-start gap-3 mb-3">
+            <div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-slate-200 dark:bg-ink">
+              <img data-cover src="assets/music/Crayon-case.jpg" alt="Album cover" width="48" height="48" class="w-full h-full object-cover">
             </div>
-            <div class="player__tracks">
-              <button class="player__track player__track--current" type="button" data-src="assets/music/Surabaya.mp3"
-                data-cover="assets/music/Crayon-case.jpg">
-                <span class="player__title">1. Surabaya <small>· Crayon Case</small></span>
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <button type="button" class="player__track text-left truncate text-slate-900 dark:text-white font-semibold" data-src="assets/music/Surabaya.mp3" data-cover="assets/music/Crayon-case.jpg">
+                1. Surabaya <span class="font-normal text-slate-500">· Crayon Case</span>
               </button>
-              <button class="player__track" type="button" data-src="assets/music/Kimi-ni-Todoke.mp3"
-                data-cover="assets/music/kimi-ni-todoke.jpg">2. Kimi ni Todoke <small>· Tomofumi
-                  Tanizawa</small></button>
-              <button class="player__track" type="button" data-src="assets/music/Dekat-di-Hati.mp3"
-                data-cover="assets/music/rAn.jpg">3. Dekat di Hati <small>· Ran</small></button>
+              <button type="button" class="player__track text-left truncate text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" data-src="assets/music/Kimi-ni-Todoke.mp3" data-cover="assets/music/kimi-ni-todoke.jpg">
+                2. Kimi ni Todoke <span class="font-normal text-slate-500">· Tomofumi Tanizawa</span>
+              </button>
+              <button type="button" class="player__track text-left truncate text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" data-src="assets/music/Dekat-di-Hati.mp3" data-cover="assets/music/ran.jpg">
+                3. Dekat di Hati <span class="font-normal text-slate-500">· Ran</span>
+              </button>
             </div>
           </div>
-          <div class="player__bottom">
-            <span class="player__playlist">My Playlist</span>
-            <div class="player__controls">
-              <button class="player__btn" type="button" data-prev aria-label="Previous"><svg class="icon icon--xs">
-                  <use href="#icon-prev" />
-                </svg></button>
-              <button class="player__btn" type="button" data-play aria-label="Play"><svg class="icon icon--xs">
-                  <use href="#icon-play" />
-                </svg></button>
-              <button class="player__btn" type="button" data-next aria-label="Next"><svg class="icon icon--xs">
-                  <use href="#icon-next" />
-                </svg></button>
+          <div class="flex items-center justify-between pt-2.5 border-t border-slate-200 dark:border-line">
+            <span class="text-[11px] font-medium text-slate-600 dark:text-slate-400">My Playlist</span>
+            <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200">
+              <button type="button" data-prev aria-label="Previous track" class="p-1.5 hover:text-indigo-600 dark:hover:text-violet-400"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-prev"/></svg></button>
+              <button type="button" data-play aria-label="Play" class="p-1.5 hover:text-indigo-600 dark:hover:text-violet-400"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-play"/></svg></button>
+              <button type="button" data-next aria-label="Next track" class="p-1.5 hover:text-indigo-600 dark:hover:text-violet-400"><svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#icon-next"/></svg></button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="footer__copyright">
+      <div class="text-center text-xs text-slate-500 dark:text-slate-400 space-y-1">
         <p>Copyright © 2026 Aditya Pratama. All rights reserved.</p>
         <p>Karawang, ID · adityapratama6963@gmail.com</p>
       </div>
     </footer>
-
   </main>
 
-  <dialog class="cert-modal" id="cert-modal" aria-labelledby="cert-modal-title">
-    <div class="cert-modal__head">
+  <!-- Certificate Preview Modal -->
+  <dialog id="cert-modal" aria-labelledby="cert-modal-title" class="w-[min(92vw,900px)] rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel text-slate-900 dark:text-white p-0 overflow-hidden shadow-2xl">
+    <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-200 dark:border-line">
       <div>
-        <h2 class="cert-modal__title" id="cert-modal-title">Certificate</h2>
-        <p class="cert-modal__sub" id="cert-modal-sub"></p>
+        <h2 id="cert-modal-title" class="text-base font-semibold">Certificate</h2>
+        <p id="cert-modal-sub" class="text-xs text-slate-600 dark:text-slate-400 mt-0.5"></p>
       </div>
-      <button class="cert-modal__close" type="button" data-cert-close aria-label="Close preview">&times;</button>
+      <button type="button" data-cert-close aria-label="Close preview" class="w-9 h-9 rounded-full border border-slate-300 dark:border-line flex items-center justify-center text-lg leading-none hover:bg-slate-100 dark:hover:bg-ink">&times;</button>
     </div>
-    <div class="cert-modal__body">
-      <img class="cert-modal__img" id="cert-modal-img" src="" alt="">
+    <div class="p-4 bg-slate-100 dark:bg-ink">
+      <img id="cert-modal-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-lg mx-auto">
     </div>
   </dialog>
 
-  <script src="js/main.js"></script>
-</body>
+  <!-- Blog Note Modal -->
+  <dialog id="blog-modal" aria-labelledby="blog-modal-title" class="w-[min(92vw,680px)] rounded-xl border border-slate-200 dark:border-line bg-white dark:bg-panel text-slate-900 dark:text-white p-0 overflow-hidden shadow-2xl">
+    <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-200 dark:border-line">
+      <div>
+        <p id="blog-modal-date" class="text-xs text-slate-500 dark:text-slate-400 mb-1"></p>
+        <h2 id="blog-modal-title" class="text-base font-semibold">Note</h2>
+      </div>
+      <button type="button" data-blog-close aria-label="Close article" class="w-9 h-9 rounded-full border border-slate-300 dark:border-line flex items-center justify-center text-lg leading-none hover:bg-slate-100 dark:hover:bg-ink">&times;</button>
+    </div>
+    <div class="p-5 space-y-4">
+      <img id="blog-modal-img" src="" alt="" class="w-full aspect-[16/9] object-cover rounded-lg">
+      <p id="blog-modal-body" class="text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+    </div>
+  </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/three-scene.js" defer></script>
+</body>
 </html>
