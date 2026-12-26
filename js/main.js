@@ -360,20 +360,50 @@ if (progressBar) {
 
 const revealItems = document.querySelectorAll('.reveal');
 if (revealItems.length > 0) {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-    revealItems.forEach((el) => el.classList.add('is-visible'));
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const showItem = (el) => el.classList.add('is-visible');
+
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    revealItems.forEach(showItem);
   } else {
+    document.documentElement.classList.add('js-reveal-enabled');
+
+    // Immediately show elements already near or above the viewport
+    const checkVisible = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealItems.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.96 && rect.bottom > -100) {
+          showItem(el);
+        }
+      });
+    };
+
     const revealObserver = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            showItem(entry.target);
             obs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -10px 0px' }
     );
+
     revealItems.forEach((el) => revealObserver.observe(el));
+    window.addEventListener('scroll', checkVisible, { passive: true });
+    window.addEventListener('resize', checkVisible, { passive: true });
+    window.addEventListener('hashchange', checkVisible);
+    checkVisible();
+
+    // Safety net: ensure no tall section can ever stay hidden
+    setTimeout(() => {
+      revealItems.forEach(showItem);
+      window.removeEventListener('scroll', checkVisible);
+      window.removeEventListener('resize', checkVisible);
+      revealObserver.disconnect();
+    }, 1800);
   }
 }
